@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trivia Master — Premium Blue-White Arcade & Host Console</title>
+    <title>Trivia Master — Premium Adaptive Arcade & Host Console</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         /* =========================================
@@ -25,9 +25,35 @@
             --border-radius-lg: 16px;
             --border-radius-sm: 8px;
             --transition-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+            /* VOID MODE DESKTOP FRAME CONTROLS */
+            --void-card-w: 110px;
+            --void-card-h: 140px;
+            --void-font-size: 3rem;
         }
 
-        /* TUNED 7S BLITZ DYNAMIC ENVIRONMENT VECTOR OVERRIDES */
+        /* 🤫 SILENT DISCIPLE: CALM BABY BLUE THEME CONFIGURATION OVERRIDES */
+        body.silent-override-active {
+            --bg-main: #f0f7ff !important;
+            --bg-card: #ffffff !important;
+            --bg-card-hover: #f4f9ff !important;
+            --text-main: #1e3a8a !important;
+            --text-muted: #60a5fa !important;
+            --accent-blue: #0ea5e9 !important;
+            --border-color: #bae6fd !important;
+            box-shadow: inset 0 0 50px rgba(14, 165, 233, 0.15) !important;
+            animation: calmAuraPulse 3s ease-in-out infinite alternate !important;
+        }
+        @keyframes calmAuraPulse {
+            0% { box-shadow: inset 0 0 30px rgba(14, 165, 233, 0.1); }
+            100% { box-shadow: inset 0 0 60px rgba(14, 165, 233, 0.25); }
+        }
+        body.silent-override-active .card {
+            border-color: #bae6fd !important;
+            box-shadow: 0 10px 30px rgba(30, 58, 138, 0.05) !important;
+        }
+
+        /* ⚡ 7S SPEED BLITZ: HOT CRIMSON THEME OVERRIDES (HIERARCHY MASTER) */
         body.blitz-override-active {
             --bg-main: #450a0a !important;
             --border-color: #ef4444 !important;
@@ -38,7 +64,6 @@
             0% { box-shadow: inset 0 0 40px rgba(239, 68, 68, 0.35); }
             100% { box-shadow: inset 0 0 70px rgba(239, 68, 68, 0.6); }
         }
-
         body.blitz-override-active #questions-view .card {
             background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%) !important;
             border-color: #f87171 !important;
@@ -46,11 +71,48 @@
         }
         body.blitz-override-active #questions-view h3,
         body.blitz-override-active #questions-view label,
-        body.blitz-override-active #questions-view div {
+        body.blitz-override-active #questions-view div,
+        body.blitz-override-active #questions-view p,
+        body.blitz-override-active #questions-view span {
             color: #ffffff !important;
         }
         body.blitz-override-active #current-category-title {
             color: #fca5a5 !important;
+        }
+        body.blitz-override-active .option-item {
+            background: rgba(255, 255, 255, 0.15) !important;
+            color: #ffffff !important;
+            border-color: rgba(255, 255, 255, 0.3) !important;
+        }
+        body.blitz-override-active .option-item:hover:not(.correct):not(.wrong) {
+            background: rgba(255, 255, 255, 0.3) !important;
+            border-color: #ffffff !important;
+        }
+
+        /* 🌌 LIGHT MILKY WAY: COSMIC VOID CONTROLS */
+        body.void-mode-active #sect-memory {
+            background: linear-gradient(135deg, #f3f0ff 0%, #e0f2fe 50%, #f5f3ff 100%) !important;
+            border-color: #c084fc !important;
+            box-shadow: 0 15px 35px rgba(147, 51, 234, 0.12), inset 0 0 40px rgba(255, 255, 255, 0.6) !important;
+        }
+        body.void-mode-active .mem-card {
+            width: var(--void-card-w) !important;
+            height: var(--void-card-h) !important;
+        }
+        body.void-mode-active .mem-card .back {
+            background: linear-gradient(135deg, #a855f7 0%, #3b82f6 100%) !important;
+            border: 2px solid #ffffff !important;
+            color: #ffffff !important;
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.4) !important;
+            font-size: 1.8rem !important;
+            font-weight: 800;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+        }
+        body.void-mode-active .mem-card .front {
+            font-size: var(--void-font-size) !important;
+            border: 2px solid #c084fc !important;
+            background: #ffffff !important;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 1) !important;
         }
 
         body {
@@ -96,7 +158,6 @@
             transition: var(--transition-smooth);
         }
 
-        /* PREMIUM SELECTION ACTIONS */
         button {
             font-family: inherit;
             transition: var(--transition-smooth);
@@ -143,7 +204,6 @@
         }
         .btn-return-menu:hover { background: #e11d48; transform: scale(1.02); }
 
-        /* UNIFORM CONTROL TEXT BAR */
         .solo-input {
             width: 100%;
             padding: 16px;
@@ -164,7 +224,6 @@
             box-shadow: 0 0 10px rgba(29, 78, 216, 0.15);
         }
 
-        /* MAIN SANDBOX PORTAL */
         .main-menu-container {
             text-align: center;
             background: var(--bg-card);
@@ -201,7 +260,6 @@
         .mode-btn-gm { background: linear-gradient(135deg, #1d4ed8, #2563eb); border: 1px solid #3b82f6; }
         .mode-btn:hover { transform: translateY(-3px); filter: brightness(1.05); box-shadow: 0 10px 20px rgba(15,23,42,0.15); }
 
-        /* INTERCEPT CONTROL TABS */
         .game-select-bar {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -226,7 +284,6 @@
             box-shadow: 0 4px 12px rgba(29, 78, 216, 0.2);
         }
 
-        /* FLEX MATRIX CONFIGURATION HOUSING */
         .solo-top-stats {
             display: flex;
             justify-content: space-between;
@@ -273,7 +330,6 @@
             border-color: transparent;
         }
 
-        /* PROCEDURAL TIMERS */
         .solo-timer-bar-container {
             width: 100%;
             height: 8px;
@@ -289,7 +345,6 @@
             transition: width 1s linear;
         }
 
-        /* TEXT OPTIONS GRID CONTROLS */
         .solo-options-grid, .options-grid {
             display: grid;
             grid-template-columns: 1fr;
@@ -311,17 +366,6 @@
             border-color: var(--accent-blue);
         }
 
-        body.blitz-override-active .option-item {
-            background: rgba(255, 255, 255, 0.15) !important;
-            color: #ffffff !important;
-            border-color: rgba(255, 255, 255, 0.3) !important;
-        }
-        body.blitz-override-active .option-item:hover:not(.correct):not(.wrong) {
-            background: rgba(255, 255, 255, 0.3) !important;
-            border-color: #ffffff !important;
-        }
-
-        /* SYSTEM SKILLS MODULE */
         .powerup-bar { display: flex; justify-content: center; gap: 12px; margin-bottom: 20px; }
         .pu-btn {
             background: var(--accent-purple);
@@ -334,7 +378,6 @@
         .pu-btn:disabled { background: #cbd5e1 !important; color: #94a3b8 !important; opacity: 0.5; cursor: not-allowed; }
         .chances-display { font-size: 1.3rem; letter-spacing: 4px; }
 
-        /* MUTATION HOUSING DEPLOYMENT CARD MECHANICS */
         #solo-memory-board {
             display: grid;
             gap: 12px;
@@ -371,7 +414,6 @@
             border: 2px solid var(--accent-emerald);
         }
 
-        /* VISUAL COUNTER ITEMS FOR TEXT CHANNELS */
         .scramble-word {
             font-size: 2.8rem;
             font-weight: 900;
@@ -396,12 +438,10 @@
             border-color: var(--accent-blue);
         }
 
-        /* ALERTS AND DIALOG FLUID STACKERS */
         #toast-container { position: fixed; top: 25px; right: 25px; z-index: 100000; display: flex; flex-direction: column; gap: 12px; pointer-events: none; }
         .toast { background: var(--accent-rose); color: white; padding: 16px 28px; border-radius: var(--border-radius-sm); font-weight: 700; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15); display: flex; align-items: center; gap: 12px; animation: slideInRight 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
         @keyframes slideInRight { from { transform: translateX(120%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
 
-        /* HOST OPERATIONS LAYOUT SYSTEM COMPONENTS */
         .rules-card { background: #eff6ff; border-left: 5px solid var(--accent-blue); padding: 20px; border-radius: var(--border-radius-lg); margin-bottom: 25px; text-align: left; }
         .rules-card h4 { margin: 0 0 8px 0; color: var(--accent-blue); font-size: 1.1rem; }
         .rules-card ul { margin: 0; padding-left: 20px; font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
@@ -418,18 +458,15 @@
         .option-item.correct { background: #d1fae5 !important; border-color: var(--accent-emerald) !important; color: #065f46 !important; font-weight: 800; }
         .option-item.wrong { background: #ffe4e6 !important; border-color: var(--accent-rose) !important; color: #9f1239 !important; opacity: 0.7; }
 
-        /* SPINNER CONSOLE ALIGNMENTS */
         #categories-grid.randomizing-active { opacity: 0.6; pointer-events: none; }
         #categories-grid.randomizing-active .category-card:not(.random-highlight) { opacity: 0.3; transform: scale(0.95); filter: grayscale(50%); }
         .category-card.random-highlight { transform: scale(1.06) translateY(-5px) !important; border: 3px solid #b45309 !important; background: #fef3c7 !important; box-shadow: 0 12px 24px rgba(180,83,9,0.15) !important; z-index: 5; }
 
-        /* POPUP SYSTEM COMPARTMENT LAYOUT OVERLAYS */
         .popup-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.6); display: flex; align-items: center; justify-content: center; z-index: 10000; padding: 20px; box-sizing: border-box; }
         .popup-card { background: #ffffff; border: 1px solid var(--border-color); width: 100%; max-width: 580px; padding: 40px; border-radius: 24px; text-align: center; box-shadow: 0 25px 50px rgba(15,23,42,0.15); position: relative; color: #0f172a !important; }
         .popup-badge { font-size: 0.8rem; font-weight: 800; color: white; background: var(--accent-blue); padding: 6px 16px; border-radius: 20px; text-transform: uppercase; display: inline-block; margin-bottom: 16px; }
         .popup-title { font-size: 2.2rem; font-weight: 800; color: #0f172a; margin: 0 0 12px 0; }
         .popup-desc { font-size: 1.05rem; color: var(--text-muted); margin: 0 0 25px 0; line-height: 1.5; }
-
         .popup-action-grid { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
         .wager-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 20px; background: rgba(15,23,42,0.03); padding: 20px; border-radius: var(--border-radius-lg); }
 
@@ -441,16 +478,67 @@
 
         .iframe-container { width: 100%; height: 480px; border-radius: var(--border-radius-lg); overflow: hidden; background: #ffffff; border: 1px solid var(--border-color); }
         .iframe-container iframe { width: 100%; height: 100%; border: none; }
+
+        /* =========================================
+           CROSS-DEVICE FLUID RESPONSIVE MATRIX
+           ========================================= */
+        @media (max-width: 1023px) {
+            #categories-grid, #solo-categories-grid {
+                grid-template-columns: repeat(3, 1fr) !important;
+                gap: 15px;
+            }
+            :root {
+                --void-card-w: 85px;
+                --void-card-h: 110px;
+                --void-font-size: 2.4rem;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .container { padding: 15px 10px 80px 10px; }
+            .main-menu-container { padding: 30px 15px; }
+            .main-menu-container h1 { font-size: 2.2rem; }
+
+            .game-select-bar {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+            #categories-grid, #solo-categories-grid {
+                grid-template-columns: 1fr !important;
+            }
+            .solo-top-stats {
+                flex-direction: column;
+                gap: 10px;
+                border-radius: 16px;
+                padding: 15px;
+                text-align: center !important;
+            }
+            .solo-top-stats div { text-align: center !important; }
+
+            :root {
+                --void-card-w: 68px;
+                --void-card-h: 88px;
+                --void-font-size: 1.8rem;
+            }
+            #solo-memory-board { gap: 8px !important; }
+            .scramble-word { font-size: 2rem; letter-spacing: 5px; }
+            .popup-card { padding: 25px 15px; }
+            .popup-title { font-size: 1.6rem; }
+
+            .modifier-control-panel {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
     </style>
 </head>
 <body class="menu-state" id="main-body">
 
 <div id="toast-container"></div>
 
-<!-- MAIN HUB LAUNCH SCREEN PANEL -->
 <div id="main-menu" class="main-menu-container view-section">
     <h1>Trivia Arcade & Hub</h1>
-    <p style="color: var(--text-muted); margin-bottom: 35px; font-size: 1.15rem;">Premium Blue-White Adaptive System Platform</p>
+    <p style="color: var(--text-muted); margin-bottom: 35px; font-size: 1.15rem;">Premium Adaptive Architecture Platform</p>
 
     <button class="mode-btn mode-btn-solo" onclick="selectMode('solo')">
         👤 Solo Arcade Mode
@@ -463,7 +551,6 @@
     </button>
 </div>
 
-<!-- ENTRY GATEKEEPER LOCK SCREEN -->
 <div id="gm-password-screen" class="card view-section hidden" style="max-width:400px; margin:auto; text-align:center;">
     <h2 style="color: var(--accent-blue); margin-top:0;">Host Panel Lock</h2>
     <p style="color: var(--text-muted); margin-bottom: 25px;">Enter Master Key for Dashboard Authority.</p>
@@ -472,9 +559,6 @@
     <button class="btn-secondary" style="margin-top:12px; width:100%;" onclick="returnToMenu()">Back to Hub</button>
 </div>
 
-<!-- =========================================
-     SOLO STATIONS MODULE HOUSING
-     ========================================= -->
 <div id="solo-app" class="hidden container">
     <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 5px;">
         <h1 style="font-size: 2.6rem; font-weight: 900; color: #0f172a; margin: 0; letter-spacing: -1px;">ARCADE PLATFORM</h1>
@@ -489,7 +573,6 @@
         <button class="btn-primary" onclick="startSoloGame()">Initialize Player Profile</button>
     </div>
 
-    <!-- METRICS TELEMETRY TRACK PANEL -->
     <div id="solo-top-nav" class="solo-top-stats view-section hidden">
         <div style="flex: 1; text-align: left; font-weight: 800;">👤 <span id="solo-nav-player-name">---</span></div>
         <div style="flex: 1; text-align: center; color: var(--accent-gold);">🏆 <span id="solo-nav-score">0</span> GLOBAL PTS</div>
@@ -499,7 +582,6 @@
         </div>
     </div>
 
-    <!-- TAB PANEL FOR INTER MODULE TRAFFIC -->
     <div id="solo-board-screen" class="view-section hidden">
         <div class="game-select-bar">
             <button class="game-btn active" id="tab-trivia" onclick="interceptTabSwitch('trivia')">🧠 Trivia Master</button>
@@ -507,12 +589,10 @@
             <button class="game-btn" id="tab-scramble" onclick="interceptTabSwitch('scramble')">🔠 Word Scramble</button>
         </div>
 
-        <!-- STATION SECTOR: TRIVIA -->
         <div id="sect-trivia">
             <div id="solo-categories-grid"></div>
         </div>
 
-        <!-- STATION SECTOR: MATCH MATRIX -->
         <div id="sect-memory" class="hidden card">
             <h2 style="color: var(--accent-emerald); margin-top:0;">Memory Match Matrix</h2>
             <p style="color: var(--text-muted); margin-bottom: 25px;">Clear matching target visual patterns before countdown failure.</p>
@@ -529,7 +609,6 @@
             <button class="btn-primary" style="background:var(--accent-emerald); box-shadow:none; margin-top:20px;" id="solo-btn-start-mem" onclick="triggerInstructionScreen('memory')">Launch Matrix Array</button>
         </div>
 
-        <!-- STATION SECTOR: ANAGRAM SANDBOX -->
         <div id="sect-scramble" class="hidden card">
             <h2 style="color: var(--accent-gold); margin-top:0;">Word Scramble Sandbox</h2>
             <p style="color: var(--text-muted); margin-bottom: 25px;">Reorganize randomized alphanumeric values. 60-second limit challenge block.</p>
@@ -556,7 +635,6 @@
         </div>
     </div>
 
-    <!-- TELEMETRY RUNNER: TRIVIA ACTIVE SECTOR -->
     <div id="solo-question-screen" class="card view-section hidden">
         <div class="powerup-bar">
             <button class="pu-btn" id="btn-pu-5050" onclick="useFiftyFifty()">✨ 50/50 Matrix (1x)</button>
@@ -576,7 +654,6 @@
         <div class="solo-options-grid" id="solo-options-container"></div>
     </div>
 
-    <!-- TERMINAL METRICS REPORT SHEET PANEL -->
     <div id="solo-review-screen" class="card view-section hidden">
         <h2 style="color: var(--accent-emerald); margin-top:0;" id="solo-review-title">Run Finalized</h2>
         <p style="font-weight:800; font-size: 1.1rem;">Net Points Captured: <span id="solo-cat-total-score" style="color: var(--accent-blue); font-size:1.4rem;">0</span></p>
@@ -585,13 +662,10 @@
     </div>
 </div>
 
-<!-- =========================================
-     GROUP SYSTEM WORKSTATION MODULE (HOST VIEW PANEL)
-     ========================================= -->
 <div id="gm-app" class="hidden container">
     <header style="text-align: center; margin-bottom: 35px; position: relative;">
         <button class="btn-return-menu" style="position: absolute; left: 0; top: 0;" onclick="confirmAbandonModule(true)"> Exit Console</button>
-        <h1 style="font-size:2.8rem; margin:0; color:#0f172a; letter-spacing:-1px;">Host Operations Console</h1>
+        <h1 style="font-size:2.8rem; margin:0; color:#0f172a; letter-spacing:-1px;" id="main-title">Host Operations Console</h1>
         <p style="color:var(--text-muted); margin:5px 0 0 0;" id="main-subtitle">Configure environmental structures for public match execution.</p>
         <div id="game-session-clock-wrapper" class="game-duration-clock hidden" style="display:inline-block; margin-top:12px; background:#ffffff; border:1px solid var(--border-color); padding:6px 16px; border-radius:30px; color:var(--accent-gold); font-weight:700;">⏱ nighttime configuration matrix: 00:00</div>
     </header>
@@ -613,13 +687,11 @@
         <button id="start-game-btn" class="btn-primary hidden" style="background:var(--accent-emerald); box-shadow:none; margin-top:15px;" onclick="startGame()">Initialize Multi-Match Board Grid 🚀</button>
     </div>
 
-    <!-- CORE PANEL WINDOW MANAGEMENT SLATES -->
     <div id="top-nav-view" class="top-nav hidden view-section">
         <button id="nav-board" class="btn-nav active" onclick="switchTab('board')">🎮 Target Control Matrix</button>
         <button id="nav-sheet" class="btn-nav" onclick="switchTab('sheet')">🕵️‍♂️ Master Key File (Answer Core)</button>
     </div>
 
-    <!-- ENCRYPTED ANSWER CORES DATABASE VIEWER -->
     <div id="master-sheet-view" class="view-section hidden card">
         <h2 style="text-align:center; color: var(--text-main); margin:0 0 20px 0;">🕵️‍♂️ Comprehensive Key Explorer</h2>
         <div style="max-width:400px; margin: 0 auto 25px auto; text-align: left;">
@@ -629,7 +701,6 @@
         <div id="ms-cat-content"></div>
     </div>
 
-    <!-- SYSTEM CATEGORIES CONTROL MANAGEMENT MATRIX BOARD -->
     <div id="categories-view" class="view-section hidden">
         <div id="blitz-warning-banner" class="hidden" style="background:var(--accent-rose); color:white; padding:14px; border-radius:var(--border-radius-sm); font-weight:800; text-align:center; margin-bottom:20px;">
             ⚠️ EMERGENCY WARNING PROTOCOL: OVERRIDE 7s SPEED BLITZ AUTO-LAUNCH ARMED ON NEXT ACCESS PORTAL!
@@ -651,7 +722,6 @@
         <div id="categories-grid"></div>
     </div>
 
-    <!-- SYSTEM SECTOR ACTIVE INTERFACE SLIDER DEPLOYMENT RUNNER -->
     <div id="questions-view" class="view-section hidden">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:25px;">
             <button class="btn-secondary" id="btn-abandon-sector" onclick="clearBlitzInterval(); backToCategoriesFromQuestions()">← Abandon Sector Grid</button>
@@ -683,9 +753,6 @@
     </div>
 </div>
 
-<!-- =========================================
-     SYSTEM GENERAL OVERLAY CONTEXT MODALS
-     ========================================= -->
 <div id="announcement-popup" class="popup-overlay hidden">
     <div class="popup-card" id="main-popup-card">
         <span class="popup-badge" id="popup-badge-label">Notification</span>
@@ -730,8 +797,10 @@
     // ==========================================
     // STATE MUTEX SYNCHRONIZER CORES
     // ==========================================
-    let systemInteractionLock = false; // Primary Async Gatekeeper Protection Shield
-    let activeOscillators = [];       // Polyphonic Audio Layering Garbage Collector Register
+    let systemInteractionLock = false;
+    let activeOscillators = [];
+    let isPracticeMode = false;
+    let hasJustRolled = false;
 
     function showToast(message) {
         let container = el('toast-container');
@@ -749,10 +818,14 @@
         if (systemInteractionLock) return;
         hide('main-menu');
         if (mode === 'gm') {
-            document.body.className = 'gm-state';
+            document.body.classList.add('gm-state');
+            document.body.classList.remove('menu-state', 'solo-state');
             show('gm-password-screen');
+            el('gm-password-input').value = "";
+            el('gm-password-input').focus();
         } else {
-            document.body.className = 'solo-state';
+            document.body.classList.add('solo-state');
+            document.body.classList.remove('menu-state', 'gm-state');
             show('solo-app');
             if (soloPlayer.name === "") {
                 const savedName = localStorage.getItem('trivia_username');
@@ -772,7 +845,17 @@
     }
 
     function verifyGMPassword() {
-        if (document.getElementById('gm-password-input').value === 'MEGA') {
+        const key = el('gm-password-input').value.trim();
+        if (key === 'MEGA') {
+            isPracticeMode = false;
+            el('main-title').textContent = "Host Operations Console";
+            el('main-subtitle').textContent = "Configure environmental structures for public match execution.";
+            hide('gm-password-screen');
+            show('gm-app');
+        } else if (key === 'PAPAKO') {
+            isPracticeMode = true;
+            el('main-title').textContent = "⚠️ SANDBOX PRACTICE ENVIRONMENT";
+            el('main-subtitle').textContent = "Training Sandbox: Dry-run active dashboard controls safely.";
             hide('gm-password-screen');
             show('gm-app');
         } else {
@@ -781,12 +864,14 @@
     }
 
     function returnToMenu() {
-        // Enforce thorough cleaning sweep of all runtime engines
-        if (gameClockInterval) { clearInterval(gameClockInterval); gameClockInterval = null; }
+        if (typeof gameClockInterval !== 'undefined' && gameClockInterval) { clearInterval(gameClockInterval); gameClockInterval = null; }
         clearBlitzInterval();
         stopAllAudioOscillators();
 
-        clearInterval(tInt); clearInterval(memInt); clearInterval(scrInt); clearInterval(voidShuffleInterval);
+        if (typeof tInt !== 'undefined' && tInt) { clearInterval(tInt); tInt = null; }
+        if (typeof memInt !== 'undefined' && memInt) { clearInterval(memInt); memInt = null; }
+        if (typeof scrInt !== 'undefined' && scrInt) { clearInterval(scrInt); scrInt = null; }
+        if (typeof voidShuffleInterval !== 'undefined' && voidShuffleInterval) { clearInterval(voidShuffleInterval); voidShuffleInterval = null; }
 
         hide('questions-view'); hide('categories-view'); hide('top-nav-view'); hide('master-sheet-view');
         show('setup-view');
@@ -798,7 +883,25 @@
         activeCat = ""; memActive = false; scrActive = false; voidShuffleInterval = null;
         systemInteractionLock = false;
         nextCategoryBlitz = false;
-        document.body.classList.remove('blitz-override-active');
+        isPracticeMode = false;
+        hasJustRolled = false;
+
+        document.body.classList.remove('blitz-override-active', 'void-mode-active', 'silent-override-active', 'gm-state', 'solo-state');
+        document.body.classList.add('menu-state');
+
+        activeModifiers = { silent: false, speed: false };
+
+        // SAFE DEFENSIVE GATE CHECK WRAPPERS FOR EXITTING PHASES
+        let silentPill = el('mod-silent');
+        if (silentPill) {
+            silentPill.className = 'mod-pill';
+            silentPill.textContent = '🤫 Silent Disciple: INACTIVE';
+        }
+        let speedPill = el('mod-speed');
+        if (speedPill) {
+            speedPill.className = 'mod-pill';
+            speedPill.textContent = '⚡ 7s Speed Blitz: INACTIVE';
+        }
 
         hide('solo-board-screen');
         soloPlayer.name = "";
@@ -806,12 +909,10 @@
         el('solo-player-name').value = "";
         el('solo-nav-score').textContent = "0";
 
-        // Drop all transaction arrays down to base empty frames
         teams = [];
         categoryWinners = {};
         triviaCompleted = [];
 
-        // CRITICAL REPLAY REGISTRY PURGE FIX
         memCompleted = { easy: false, hard: false, void: false };
         scrCompleted = { easy: false, hard: false };
 
@@ -827,7 +928,6 @@
 
         hide('solo-app'); hide('gm-app'); hide('gm-password-screen');
         show('main-menu');
-        document.body.className = 'menu-state';
     }
 
     const el = id => document.getElementById(id);
@@ -927,7 +1027,7 @@
     }
 
     // ==========================================
-    // COMPLETE REFRESHED SOLO DATA POOLS
+    // DATA DICTIONARY CONTROLS
     // ==========================================
     const soloGameData = {
         "Pop Culture & Gaming": [
@@ -953,20 +1053,183 @@
         ]
     };
 
-    // ==========================================
-    // SYSTEM TRACKING CONFIGURATIONS
-    // ==========================================
-    let soloPlayer = { name: "", score: 0 };
-    let activeCat = "", qIndex = 0, answersRec = [], catScore = 0, tTime = 15, tInt = null, qChances = 2;
-    let puFiftyFifty = true, puAddTimer = true;
-    let memMode = 'easy', memTarget = 6, memPairs = 0, memTime = 120, memInt = null, firstCard = null, secondCard = null, memLock = false, memActive = false;
-    let scrMode = 'easy', scrTime = 60, scrInt = null, scrActive = false, scrScore = 0, currentScrWord = {}, scrWordList = [];
-    let triviaCompleted = [];
-    let memCompleted = { easy: false, hard: false, void: false };
-    let scrCompleted = { easy: false, hard: false };
+    // PRODUCTION QUESTION DATA BANK
+    const gameData = {
+        "Kusina at Lamesa": [
+            { q: "Ano ang tawag sa tradisyunal na paraan ng pagluluto ng Pinoy kung saan tinatapa o pinausukan ang karne o isda gamit ang kahoy?", options: ["Pasingaw", "Asado", "Pinausukan / Tinapa", "Nilaga"], ans: "C" },
+            { q: "Ang sikat na prutas na tinaguriang 'King of Fruits' sa Mindanao na kilala sa matapang na amoy ngunit napakatamis na lasa?", options: ["Marang", "Durian", "Suha", "Mangosteen"], ans: "B" },
+            { q: "Kapag ang ulam ay Sinigang, ano ang pambansang sawsawan na may kasamang sili at kalamansi ang madalas ihanda sa tabi?", options: ["Suka", "Patis", "Toyo", "Bagoong Balayan"], ans: "B" },
+            { q: "Aling tanyag na kakanin mula sa malagkit na kanin ang niluluto sa loob ng kawayan tuwing panahon ng Paskuhan?", options: ["Bibingka", "Puto Bumbong", "Kutsinta", "Sapin-sapin"], ans: "B" },
+            { q: "Ano ang sikretong sahog sa tunay na Batangas Lomi na nagpapakapal ng sabaw nito nang husto?", options: ["Gawgaw o Cornstarch", "Binateng Itlog", "Gatas na Evaporada", "Nilagawang Kalabasa"], ans: "A" }
+        ],
+        "Viral Pinoy Memes": [
+            { q: "Sino ang sikat na personalidad na laging nagiging meme tuwing sasapit ang Setyembre dahil sa kanyang mga maagang Pamaskong kanta?", options: ["Rey Valera", "Jose Mari Chan", "Gary Valenciano", "Ogie Alcasid"], ans: "B" },
+            { q: "Anong hayop ang naging viral sa social media dahil sa tunog nitong parang tumatawa ng 'Gusto ko na sumuko'?", options: ["Ang Viral na Tupa", "Ang Umiiyak na Pusa", "Ang Tumatawang Palaka", "Ang Sumisigaw na Kambing"], ans: "D" },
+            { q: "Anong iconic na linya ng isang bata sa interview ang naging sagot ng bayan kapag tinatanong kung bakit wala pa silang jowa o pera?", options: ["'Bawal po lumabas'", "'Nasa puso ko po'", "'Ewan ko, dumedede pa ako niyan'", "'Gusto ko na maging patatas'"], ans: "C" },
+            { q: "Kapag sinabi mong 'Ikaw na ang main character ngayon,' anong trending local soundtrack ang madalas itugtog sa TikTok para sa'yo?", options: ["Pantropiko", "Salamin, Salamin", "Gento", "Raining in Manila"], ans: "B" },
+            { q: "Ano ang ibig sabihin ng viral internet phrase na 'Delulu' na hango sa salitang Ingles na madalas gamitin ng kabataan ngayon?", options: ["Seryoso sa buhay", "Delusional o mapangpantasya", "Mabilis magalit", "Laging tulog"], ans: "B" }
+        ],
+        "Brain Twisters": [
+            { q: "May pitong kapatid na lalaki sa isang pamilya, at ang bawat isa sa kanila ay may isang kapatid na babae. Ilan silang magkakapatid sa kabuuan?", options: ["7", "8", "14", "9"], ans: "B" },
+            { q: "Ano ang mayroon sa dulo ng isang 'Bahaghari' na makikita mo rin sa simula ng salitang 'Ilog'?", options: ["Ginto", "Ulan", "Letrang 'I'", "Tubig"], ans: "C" },
+            { q: "Kung ang isang eroplano ay bumagsak nang sakto sa border ng Pilipinas at Malaysia, saan ililibing ang mga nakaligtas?", options: ["Sa Pilipinas", "Sa Malaysia", "Sa neutral waters", "Bawal ilibing ang mga buhay/nakaligtas"], ans: "D" },
+            { q: "Ano ang lumalaki kapag binabawasan mo, pero lumiliit kapag dinadagdagan mo?", options: ["Butas", "Utang", "Kandila", "Lobo"], ans: "A" },
+            { q: "Anong buwan sa isang taon ang mayroon dalawampu't walong (28) araw?", options: ["Pebrero lang", "Pebrero tuwing leap year lang", "Lahat ng buwan ay may 28 araw", "Walang buwan"], ans: "C" }
+        ],
+        "Nature & Earth": [
+            { q: "Anong bulkang hugis 'perfect cone' sa Albay ang kilala sa kasaysayan dahil sa pinakamalubhang pagsabog nito noong 1814?", options: ["Bulkang Taal", "Bulkang Kanlaon", "Bulkang Mayon", "Bulkang Pinatubo"], ans: "C" },
+            { q: "Ano ang taiwan sa pinakamalaking structural dynamic ocean current system sa mundo na matatagpuan sa Pacific Ocean?", options: ["Kuroshio Current", "The Great Barrier", "Mariana Drift", "Ring of Fire"], ans: "A" },
+            { q: "Anong pambihira at endangered na ibon sa bansa ang itinuturing na isa sa pinakamalaking agila sa buong mundo pagdating sa wing surface?", options: ["Haribon / Philippine Eagle", "Kalaw", "Tarictic Hornbill", "Lawin"], ans: "A" },
+            { q: "Anong gas sa Earth's stratosphere ang humaharang sa mapanganib na ultraviolet (UV) rays mula sa sikat ng araw?", options: ["Carbon Monoxide", "Ozone", "Methane", "Argon"], ans: "B" },
+            { q: "Ano ang tawag sa natural phenomenon kung saan nagliliwanag ang dagat sa gabi dahil sa mga microscopic organisms na nagre-react sa alon?", options: ["Bioluminescence", "Photosynthesis", "Aurora Marine", "Phosphorescence"], ans: "A" }
+        ],
+        "Wika at Katutubo": [
+            { q: "Ano ang kahulugan ng sawikain o idyomang 'Mababaw ang luha' ng isang tao?", options: ["Madaling umiyak", "Maraming pera", "Mabilis makalimot", "Laging masaya"], ans: "A" },
+            { q: "Ano ang katutubong lumang sistema ng pagsulat ng mga Pilipino bago pa man dumating ang mga dayuhang Kastila?", options: ["Alibata", "Baybayin", "Sanskrit", "Hieroglyphics"], ans: "B" },
+            { q: "Ano ang ibig sabihin ng malalim na salitang Tagalog na 'Anluwage' sa lumang hanapbuhay?", options: ["Guro", "Magsasaka", "Karpintero", "Mangingisda"], ans: "C" },
+            { q: "Aling epiko ng mga Maranao ang itinuturing na isa sa pinakamahabang pasalitang panitikan sa buong kasaysayan ng Pilipinas?", options: ["Biag ni Lam-ang", "Darangen", "Ibalon", "Hinilawod"], ans: "B" },
+            { q: "Ano ang tinutukoy ng salitang 'Salimpapaw' sa modernong transportasyon?", options: ["Barko", "Tren", "Eroplano", "Submarine"], ans: "C" }
+        ],
+        "Sinaunang Pinas": [
+            { q: "Ano ang tawag sa gintong sash o belt artifact na nadiskubre sa Surigao na nagpapatunay ng marangyang buhay ng sinaunang Pilipino?", options: ["Surigao Treasure Gold Halos", "Agusan Image", "Butuan Golden Sash", "Surigao Golden Sash"], ans: "D" },
+            { q: "Sino ang kilalang pinuno ng Mactan na nagtanggol sa kanyang teritoryo laban sa pananakop ni Ferdinand Magellan noong 1521?", options: ["Rajah Humabon", "Lapulapu", "Rajah Sulayman", "Datu Puti"], ans: "B" },
+            { q: "Ano ang tawag sa sasakyang pandagat ng mga sinaunang Pilipino na ginagamit sa kalakalan at digmaan, na naging hango rin sa salitang 'Barangay'?", options: ["Galleon", "Balangay", "Caracoa", "Junk"], ans: "B" },
+            { q: "Anong uri ng panlipunang uri (social class) ang tinutukoy ng salitang 'Maharlika' sa sinaunang Luzon?", options: ["Mga Alipin", "Mga Malayang Tao at Mandirigma", "Mga Datu at Lakan", "Mga Dayuhang Mangangalakal"], ans: "B" },
+            { q: "Sino ang pinuno ng Bohol na nakipag-sandugo (Blood Compact) sa Kastilang si Miguel Lopez de Legazpi noong 1565?", options: ["Rajah Tupas", "Datu Sikatuna", "Rajah Lakandula", "Datu Bankaw"], ans: "B" }
+        ],
+        "Bagong Tipan (NT)": [
+            { q: "Sino ang sumulat ng Aklat ng mga Gawa (Acts of the Apostles) na isa ring manggagamot o doktor sa kasulatan?", options: ["Mateo", "Juan", "Lucas", "Marcos"], ans: "C" },
+            { q: "Sa anong lungsod unang tinawag na mga 'Kristiyano' ang mga tagasunod ng Panginoong Hesus?", options: ["Jerusalem", "Antioquia (Antioch)", "Damasco", "Roma"], ans: "B" },
+            { q: "Sino ang Apostol na kilala sa pag-aalinlangan (doubting) hangga't hindi niya nakikita at nahahawakan ang sugat ng muling nabuhay na Hesus?", options: ["Pedro", "Tomas", "Andres", "Santiago"], ans: "B" },
+            { q: "Ilang sulat o epistola sa Bagong Tipan ang kabuuang kinikilala na isinulat ni Apostol Pablo?", options: ["7 sulat", "12 sulat", "13 o 14 na sulat", "21 sulat"], ans: "C" },
+            { q: "Sino ang pinakaunang Kristiyanong martir na pinagbabato hanggang sa mamatay dahil sa kanyang matapang na pangangaral sa harap ng Sanedrin?", options: ["Esteban (Stephen)", "Felipe", "Santiago", "Timoteo"], ans: "A" }
+        ],
+        "Retro Gaming": [
+            { q: "Anong sikat na 8-bit console ng Nintendo ang gumamit ng mga hugis parihabang cartridges na kailangang 'i-hipan' kapag ayaw gumana?", options: ["Sega Mega Drive", "Family Computer / NES", "Game Boy", "Atari 2600"], ans: "B" },
+            { q: "Sino ang lumikha at nagdisenyo ng maalamat na arcade game na 'Pac-Man' para sa kumpanyang Namco noong 1980?", options: ["Shigeru Miyamoto", "Toru Iwatani", "Hideo Kojima", "Hironobu Sakaguchi"], ans: "B" },
+            { q: "Anong kulay ng sumbrero ang isinusuot ni Luigi, ang kilalang kapatid ng pambansang karakter na si Mario?", options: ["Pula", "Asul", "Berde", "Dilaw"], ans: "C" },
+            { q: "Sa classic game na Tetris, ilang bloke (squares) ang bumubuo sa bawat isang gumagalaw na hugis o piraso?", options: ["3 bloke", "4 na bloke", "5 bloke", "6 na bloke"], ans: "B" },
+            { q: "Anong console ng Sony ang itinuturing na pinakamabentang video game console sa buong kasaysayan ng mundo?", options: ["PlayStation 1", "PlayStation 2", "PlayStation 4", "PlayStation 5"], ans: "B" }
+        ],
+        "Social Media Trends": [
+            { q: "Anong video platform ang nagpasikat ng format na maikli at vertical na content na kalaunan ay kinopya ng YouTube (Shorts) at Instagram (Reels)?", options: ["Vine", "TikTok", "Snapchat", "Tumblr"], ans: "B" },
+            { q: "Ano ang taiwan sa metric control panel setup na nagpapakita kung ilang tao ang nakakita, nag-click, at nag-share ng iyong profile posts?", options: ["Insights / Analytics", "Feed Engine", "Algorithmic Filter", "Engagement Hub"], ans: "A" },
+            { q: "Anong simbolo ang ginagamit sa social media para mag-grupo ng mga trending topics upang madaling mahanap ng mga user?", options: ["@ (At sign)", "# (Hashtag)", "$ (Dollar sign)", "& (Ampersand)"], ans: "B" },
+            { q: "Anong sikat na digital avatar asset trend ang gumamit ng blockchain technology para magbenta ng mga mamahaling larawan ng unggoy online?", options: ["NFT (Non-Fungible Token)", "Metaverse Skin", "AI Render Art", "Bitmoji Pro"], ans: "A" },
+            { q: "Kapag ang isang video ay mabilis na kumalat sa buong mundo sa loob ng ilang oras, ano ang unibersal na taiwan dito?", options: ["Trending Stream", "Viral", "Boosted Content", "Syndicated Post"], ans: "B" }
+        ],
+        "Pinoy Superheroes": [
+            { q: "Sino ang maalamat na Pilipinong nobelista at taga-guhit na lumikha sa tanyag na karakter na si Darna at Captain Barbell?", options: ["Mars Ravelo", "Carlo J. Caparas", "Francisco Coching", "Larry Alcala"], ans: "A" },
+            { q: "Anong mahiwagang bagay ang kailangang lunukin ni Narda upang siya ay magbago ng anyo at maging si Darna?", options: ["Isang Gintong Singsing", "Isang Puting Bato", "Isang Mahiwagang Kristal", "Isang Pulang Hiyas"], ans: "B" },
+            { q: "Sino ang superhero na nakakakuha ng pambihirang lakas tuwing hahawakan niya ang isang mahiwagang sandata na bigay ng mga engkanto?", options: ["Lastikman", "Captain Barbell", "Panday", "Pedro Penduko"], ans: "C" },
+            { q: "Ano ang natatanging kapangyarihan ng superhero na si Lastikman na nilikha rin para sa komiks?", options: ["Nakakalipad sa kalawakan", "Nababago ang anyo at kayang mag-stretch ng katawan parang goma", "Nakakapag-basa ng isip", "Nakahihinga sa ilalim ng dagat"], ans: "B" },
+            { q: "Sino ang mortal na kaaway at tanyag na kontrabida ni Darna na may buhok na binubuo ng mga buhay na ahas?", options: ["Valentina", "Medusa", "Amaya", "Branka"], ans: "A" }
+        ],
+        "K-Drama & Hallyu": [
+            { q: "Anong sikat na 2019 K-Drama ang umiikot sa kwento ng isang South Korean heiress na aksidenteng napunta sa North Korea dahil sa paragliding?", options: ["Goblin", "Crash Landing on You", "Descendants of the Sun", "Itaewon Class"], ans: "B" },
+            { q: "Sino ang sikat na South Korean actor na bumida sa mga tanyag na serye gaya ng 'Legend of the Blue Sea' at 'Boys Over Flowers'?", options: ["Lee Min-ho", "Hyun Bin", "Song Joong-ki", "Park Seo-joon"], ans: "A" },
+            { q: "Aling K-Pop group ang gumawa ng kasaysayan bilang kauna-unahang grupo na nanguna sa Billboard Hot 100 chart gamit ang kantang 'Dynamite'?", options: ["EXO", "BIGBANG", "BTS", "BLACKPINK"], ans: "C" },
+            { q: "Ano ang taiwan sa tradisyunal na kasuotan ng mga Koreano na madalas makita sa mga makasaysayang serye o Historical K-Dramas?", options: ["Kimono", "Hanbok", "Cheongsam", "Baro't Saya"], ans: "B" },
+            { q: "Anong Netflix thriller K-Drama ang naging isang pandaigdigang phenomenon noong 2021 kung saan ang mga karakter ay naglalaro ng pambatang laro para sa pera?", options: ["All of Us Are Dead", "Squid Game", "Sweet Home", "The Glory"], ans: "B" }
+        ],
+        "Tech & Gadgets": [
+            { q: "Ano ang buong kahulugan ng acronym na 'AI' sa makabagong computer software development?", options: ["Advanced Internet", "Artificial Intelligence", "Automated Interface", "Algorithmic Index"], ans: "B" },
+            { q: "Anong component o piyesa ang tinaguriang 'Brain of the Computer' na siyang nagpoproseso ng lahat ng basic commands?", options: ["RAM", "Hard Drive", "CPU (Central Processing Unit)", "Graphics Card"], ans: "C" },
+            { q: "Anong unibersal na connection standard ang ginagamit na ngayon sa halos lahat ng bagong smartphones at laptops para sa charging at data transfer?", options: ["Micro-USB", "Lightning", "USB Type-C", "Mini-USB"], ans: "C" },
+            { q: "Ano ang taiwan sa tech system architecture na nagpapahintulot sa iyo na mag-imbak ng files sa internet sa halip na sa physical hard drive mo?", options: ["Cloud Computing / Storage", "Local Server", "Virtual Box", "Cyber Drive"], ans: "A" },
+            { q: "Ilang bits (binary digits) ang bumubuo sa ng eksaktong isang (1) Byte ng data storage system?", options: ["4 bits", "8 bits", "16 bits", "32 bits"], ans: "B" }
+        ],
+        "Tusok-Tusok Master": [
+            { q: "Ano ang taiwan sa indiyan na dugo ng baboy na hiniwa nang hugis square o rectangle?", options: ["Betamax", "Adidas", "Helmet", "Walkman"], ans: "A" },
+            { q: "Ang paboritong street food na 'Kwek-Kwek' ay gawa sa anong uri ng itlog?", options: ["Itlog ng Manok", "Itlog ng Pugo", "Itlog ng Itik", "Itlog ng Pabo"], ans: "B" },
+            { q: "Ano ang ibig sabihin ng 'Adidas' sa mundo ng street food sa Pilipinas?", options: ["Ulo ng manok", "Bituka ng baboy", "Paa ng manok", "Balat ng baboy"], ans: "C" },
+            { q: "Anong klaseng sawsawan ang matamis, kulay brown, at paboritong ipares sa Fishball?", options: ["Spicy Suka", "Manong's Sauce", "Toyo-Mansi", "Mang Tomas"], ans: "B" },
+            { q: "Ano ang taiwan sa indiyan na bituka ng manok na paboritong pulutan o meryenda?", options: ["Isaw", "Tenga", "Proben", "Kikiam"], ans: "A" }
+        ],
+        "Batang 90s Kalye": [
+            { q: "Sa larong Tumbang Preso, ano ang pangunahing bagay na binabantayan ng 'Taya'?", options: ["Tsinelas", "Barya", "Lata", "Bola"], ans: "C" },
+            { q: "Anong sikat na laro ang nangangailangan mong tumalon-talon sa mga iginuhit na kahon sa lupa gamit ang isang paa?", options: ["Luksong Baka", "Piko", "Patintero", "Chinese Garter"], ans: "B" },
+            { q: "Sa larong Tagu-taguan, ano ang unang sinisigaw ng taya bago siya magsimulang maghanap?", options: ["'Ready or not, here I come!'", "'Tagu-taguan, maliwanag ang buwan...'", "'Sino ang hindi nakatago, patay!'", "'Isa, dalawa, tumatlo, aswang!'"], ans: "B" },
+            { q: "Ilang maliliit na butas (holes) meron ang isang standard na sungka board, hindi kasama ang dalawang malaking 'bahay' sa dulo?", options: ["10", "12", "14", "16"], ans: "C" },
+            { q: "Sa larong Patintero, ano ang taiwan sa taya na may karapatang tumakbo sa pinakagitnang linya pahaba?", options: ["Haring taya", "Patotot", "Tukador", "Bantay-Sarado"], ans: "B" }
+        ],
+        "OPM Hits": [
+            { q: "Anong tanyag na OPM band ang kumanta ng mga sikat na awiting 'Ang Huling El Bimbo', 'Ligaya', at 'Magasin'?", options: ["Parokya ni Edgar", "Rivermaya", "Eraserheads", "Sponge Cola"], ans: "C" },
+            { q: "Sino ang kinikilalang 'Asia's Songbird' at isa sa mga pinakamagaling na mang-aawit sa kasaysayan ng Pilipinas?", options: ["Lea Salonga", "Regine Velasquez", "Sarah Geronimo", "Lani Misalucha"], ans: "B" },
+            { q: "Anong sikat na P-Pop boy group ang nagpasikat ng mga hit songs na 'Gento', 'MAPA', at 'Bazinga'?", options: ["BGYO", "Alamat", "SB19", "1st.One"], ans: "C" },
+            { q: "Sino ang naging orihinal na bokalista (vocalist) ng bandang Rivermaya bago siya naging matagumpay na solo artist?", options: ["Rico Blanco", "Bamboo Mañalac", "Ely Buendia", "Chito Miranda"], ans: "B" },
+            { q: "Kaninong sikat na boses nagmula ang paboritong Christmas anthem ng Pilipinas na 'Christmas In Our Hearts'?", options: ["Gary Valenciano", "Martin Nievera", "Ariel Rivera", "Jose Mari Chan"], ans: "D" }
+        ]
+    };
 
-    let targetPendingTab = "";
-    let voidShuffleInterval = null;
+    // 🔬 SANDBOX PRACTICE QUESTION POOL
+    const practiceGameData = {
+        "Kusina at Lamesa": [{ q: "PRACTICE NODE: Aling sikat na ulam na may sabaw ang kilala sa asim na galing sa sampalok?", options: ["Sinigang", "Tinola", "Nilaga", "Bulalo"], ans: "A" }],
+        "Viral Pinoy Memes": [{ q: "PRACTICE NODE: Anong sikat na pagkain ang binanggit sa linyang 'Gusto ko ng... nakalimutan ko'?", options: ["Saging", "Burger", "Fried Chicken", "Kwek-kwek"], ans: "C" }],
+        "Brain Twisters": [{ q: "PRACTICE NODE: Anong bagay ang may mukha at mga kamay pero walang katawan o paa?", options: ["Salamin", "Kandila", "Orasan", "Manika"], ans: "C" }],
+        "Nature & Earth": [{ q: "PRACTICE NODE: Ano ang pinakamalaking kontinente sa buong mundo?", options: ["Aprika", "Asya", "Europa", "Amerika"], ans: "B" }],
+        "Wika at Katutubo": [{ q: "PRACTICE NODE: Ano ang kahulugan ng salitang 'Tala' sa kalangitan?", options: ["Ulap", "Bulan", "Bituin", "Araw"], ans: "C" }],
+        "Sinaunang Pinas": [{ q: "PRACTICE NODE: Sino ang Kastilang manlalakbay na dumaong sa Leyte noong 1521?", options: ["Legazpi", "Magellan", "Salcedo", "De Goiti"], ans: "B" }],
+        "Bagong Tipan (NT)": [{ q: "PRACTICE NODE: Saan ipinanganak ang Panginoong Hesus ayon sa Lucas?", options: ["Nazaret", "Jerusalem", "Betlehem", "Ehipto"], ans: "C" }],
+        "Retro Gaming": [{ q: "PRACTICE NODE: Anong kulay ng kapote/damit ang suot ni Mario sa kanyang pangunahing laro?", options: ["Berde", "Asul", "Pula", "Dilaw"], ans: "C" }],
+        "Social Media Trends": [{ q: "PRACTICE NODE: Ano ang ibig sabihin ng pinaikling salita na 'FB' sa social networks?", options: ["FaceBook", "FastBook", "FeedBox", "FileBase"], ans: "A" }],
+        "Pinoy Superheroes": [{ q: "PRACTICE NODE: Sino ang bayaning may hawak na mahiwagang martilyo/barbell?", options: ["Darna", "Lastikman", "Captain Barbell", "Panday"], ans: "C" }],
+        "K-Drama & Hallyu": [{ q: "PRACTICE NODE: Anong bansa sa Asya ang pinagmulan ng sikat na Hallyu Wave?", options: ["Hapon", "South Korea", "Tsina", "Taiwan"], ans: "B" }],
+        "Tech & Gadgets": [{ q: "PRACTICE NODE: Anong kumpanya ang gumagawa ng sikat na iPhone?", options: ["Microsoft", "Google", "Apple", "Samsung"], ans: "C" }],
+        "Tusok-Tusok Master": [{ q: "PRACTICE NODE: Anong bilog na street food ang gawa sa durog na karne ng isda?", options: ["Kikiam", "Fishball", "Proben", "Kwek-kwek"], ans: "B" }],
+        "Batang 90s Kalye": [{ q: "PRACTICE NODE: Saang laro ginagamit ang panyo o tsinelas para patumbahin ang lata?", options: ["Piko", "Tumbang Preso", "Patintero", "Siyato"], ans: "B" }],
+        "OPM Hits": [{ q: "PRACTICE NODE: Sino ang kumanta ng tanyag na kantang 'Ang Huling El Bimbo'?", options: ["Rivermaya", "Eraserheads", "Parokya ni Edgar", "Siakol"], ans: "B" }]
+    };
+
+    const gameMetadata = {
+        "Kusina at Lamesa": "Mga lutong Pinoy, paboritong sawsawan, at kwento sa likod ng hapag-kainan.",
+        "Viral Pinoy Memes": "Mga iconic at nakakatawang linya o video na yumanig sa internet ng Pilipinas.",
+        "Brain Twisters": "Logic puzzles at mind-bending riddles para sa mga mabilis mag-isip.",
+        "Nature & Earth": "Tungkol sa mga bulkan, bagyo, kakaibang hayop, at likas na yaman ng daigdig.",
+        "Wika at Katutubo": "Makukulay na salitang Tagalog, sawikain, at kulturang pamana.",
+        "Sinaunang Pinas": "Pre-colonial era, mga datu, ginto, at pamumuhay bago dumating ang mga Kastila.",
+        "Bagong Tipan (NT)": "Mga kwento, milagro, at sulat ng mga Apostol sa Bagong Tipan ng Bibliya.",
+        "Retro Gaming": "Classic consoles, Family Computer era, at mga maalamat na laro ng nakaraan.",
+        "Social Media Trends": "Hashtags, content layouts, at mga trending algorithms ngayon.",
+        "Pinoy Superheroes": "Mga lokal na komiks masterpieces, kapangyarihan, at mga bida sa telebisyon.",
+        "K-Drama & Hallyu": "Sikat na Korean series, K-pop milestones, at cultural waves na patok sa bansa.",
+        "Tech & Gadgets": "Artificial Intelligence breakthroughs, computing systems, at mobile hardware trends.",
+        "Tusok-Tusok Master": "Mga street food classics at inihaw sa kanto.",
+        "Batang 90s Kalye": "Mga paboritong larong kalye ng mga kabataan bago magkaroon ng internet.",
+        "OPM Hits": "Mga sikat na kanta, banda, at mang-aawit ng Original Pilipino Music."
+    };
+
+    const divineInterventions = [
+        { label: "Bonus Question 1", q: "LUMANG TIPAN RIDDLE: Isa akong siyudad na madalas mabanggit sa kasulatan kung saan ang ibig sabihin ng aking pangalan ay 'House of Bread'. Isang makasaysayang kapanganakan ang naganap dito. Anong siyudad ako?", ans: "BETLEHEM (Bethlehem)" },
+        { label: "Bonus Question 2", q: "CHURCH HISTORY TRIVIA: Noong taong 1521, si Martin Luther ay ipinatawag sa harap ng isang opisyal na asembleya ng Holy Roman Empire para panagutan ang kanyang mga isinulat na reporma. Ano ang taiwan sa makasaysayang pulong na ito?", ans: "DIET OF WORMS" }
+    ];
+
+    const audienceIntermissions = [
+        { q: "AUDIENCE RIDDLE: Mayroon akong mga susi (keys) ngunit wala akong mga pinto. Mayroon akong space pero walang kwarto. Pwede mo akong pasukin (enter) pero bawal kang lumabas. Ano ako?", ans: "KEYBOARD ng Computer" },
+        { q: "AUDIENCE RIDDLE: Lumalakad ako kahit walang paa. Umiiyak ako kahit walang mata. Tumatakbo ako kapag mainit ang panahon. Ano ako?", ans: "YELO (Ice)" },
+        { q: "AUDIENCE RIDDLE: Hindi hayop, hindi tao, pero may mga dahon (leaves). Binubuksan pero hindi pinto. Ano ako?", ans: "AKLAT (Book)" }
+    ];
+
+    const finalBossData = {
+        q: "🔥 FINAL BOSS: Isulat sa papel! Ano ang pangalan ng unang aklat sa Bibliya na HINDI hango sa pangalan ng tao, kundi sa isang makasaysayang kaganapan ng paglikas?",
+        ans: "EXODUS (Exodo)"
+    };
+
+    const practiceDivineInterventions = [
+        { label: "Practice Bonus Node Alpha", q: "SANDBOX QUERY: Sample intervention text stream assignment with a randomized target data string. Assign sample pts now.", ans: "RANDOM KEY VALUE ZERO" },
+        { label: "Practice Bonus Node Beta", q: "SANDBOX QUERY: Alternative placeholder setup for simulation testing pipelines.", ans: "RANDOM KEY VALUE ONE" }
+    ];
+
+    const practiceAudienceIntermissions = [
+        { q: "SANDBOX RIDDLE: Variable sample question configuration context framework?", ans: "SAMPLE ANSWER ALPHA" },
+        { q: "SANDBOX RIDDLE: Alternative tracking simulation text context loop?", ans: "SAMPLE ANSWER BETA" },
+        { q: "SANDBOX RIDDLE: Final telemetry sandbox diagnostic riddle setup?", ans: "SAMPLE ANSWER GAMMA" }
+    ];
+
+    const practiceFinalBossData = {
+        q: "🔥 SANDBOX CRISIS: Practice input configuration! Type any simulated wager values below and click terminal response arrays.",
+        ans: "SANDBOX KEY KEYBOARD"
+    };
 
     const scrambleDict = {
         easy: [
@@ -985,11 +1248,39 @@
         ]
     };
 
+    let teams = [], categoryWinners = {}, activeCategory = "", activeQuestionIndex = 0, activeQuestionAnswered = false, selectedRandomCategory = "";
+    let categoryStartScores = [];
+    let blitzTimeLeft = 7, blitzInterval = null, gameDurationSeconds = 0, gameClockInterval = null, nextCategoryBlitz = false;
+
+    let soloPlayer = { name: "", score: 0 };
+    let activeCat = "", qIndex = 0, answersRec = [], catScore = 0, tTime = 15, tInt = null, qChances = 2;
+    let puFiftyFifty = true, puAddTimer = true;
+    let memMode = 'easy', memTarget = 6, memPairs = 0, memTime = 120, memInt = null, firstCard = null, secondCard = null, memLock = false, memActive = false;
+    let scrMode = 'easy', scrTime = 60, scrInt = null, scrActive = false, scrScore = 0, currentScrWord = {}, scrWordList = [];
+    let triviaCompleted = [];
+    let memCompleted = { easy: false, hard: false, void: false };
+    let scrCompleted = { easy: false, hard: false };
+    let targetPendingTab = "";
+    let voidShuffleInterval = null;
+
+    // ==========================================
+    // MANAGED RUNTIME ENVIRONMENT FLOW CARRIERS
+    // ==========================================
+    function initGameClock() {
+        if(gameClockInterval) return;
+        show('game-session-clock-wrapper');
+        gameClockInterval = setInterval(() => {
+            gameDurationSeconds++;
+            const mins = Math.floor(gameDurationSeconds / 60).toString().padStart(2, '0');
+            const secs = (gameDurationSeconds % 60).toString().padStart(2, '0');
+            el('game-session-clock-wrapper').textContent = `⏱️ Execution Runtime: ${mins}:${secs}`;
+        }, 1000);
+    }
+
     function startSoloGame() {
         const name = el('solo-player-name').value.trim();
         if(!name) return alert("Valid configuration ID mandatory.");
 
-        // RE-INITIALIZE GAME MATRIX MAPS FOR IDENTITY CONFIGURATION UPDATES
         memCompleted = { easy: false, hard: false, void: false };
         scrCompleted = { easy: false, hard: false };
         triviaCompleted = [];
@@ -1008,7 +1299,10 @@
         soloPlayer.name = name; el('solo-nav-player-name').textContent = name;
         soloPlayer.score = 0; el('solo-nav-score').textContent = "0";
 
-        hide('solo-login-screen'); show('solo-top-nav'); show('solo-board-screen');
+        // FIXED VISIBILITY TRIGGERS FOR PERFECT SEQUENCING
+        el('solo-login-screen').classList.add('hidden');
+        el('solo-top-nav').classList.remove('hidden');
+        el('solo-board-screen').classList.remove('hidden');
         renderTriviaBoard();
     }
 
@@ -1021,10 +1315,10 @@
         if (scrActive) isGameRunning = true;
 
         if (isGameRunning) {
-            if (tInt) clearInterval(tInt);
-            if (memInt) clearInterval(memInt);
-            if (scrInt) clearInterval(scrInt);
-            if (voidShuffleInterval) clearInterval(voidShuffleInterval);
+            if (typeof tInt !== 'undefined' && tInt) clearInterval(tInt);
+            if (typeof memInt !== 'undefined' && memInt) clearInterval(memInt);
+            if (typeof scrInt !== 'undefined' && scrInt) clearInterval(scrInt);
+            if (typeof voidShuffleInterval !== 'undefined' && voidShuffleInterval) clearInterval(voidShuffleInterval);
 
             targetPendingTab = tabId;
             triggerAbandonWarningPopup();
@@ -1072,10 +1366,10 @@
         if (scrActive) isGameRunning = true;
 
         if (isGameRunning) {
-            if (tInt) clearInterval(tInt);
-            if (memInt) clearInterval(memInt);
-            if (scrInt) clearInterval(scrInt);
-            if (voidShuffleInterval) clearInterval(voidShuffleInterval);
+            if (typeof tInt !== 'undefined' && tInt) clearInterval(tInt);
+            if (typeof memInt !== 'undefined' && memInt) clearInterval(memInt);
+            if (typeof scrInt !== 'undefined' && scrInt) clearInterval(scrInt);
+            if (typeof voidShuffleInterval !== 'undefined' && voidShuffleInterval) clearInterval(voidShuffleInterval);
 
             el('main-popup-card').className = "popup-card";
             el('popup-badge-label').textContent = "TERMINATION WARNING";
@@ -1108,12 +1402,16 @@
     }
 
     function resetActiveModuleStateFully() {
-        clearInterval(tInt); clearInterval(memInt); clearInterval(scrInt); clearInterval(voidShuffleInterval);
+        if (typeof tInt !== 'undefined' && tInt) clearInterval(tInt);
+        if (typeof memInt !== 'undefined' && memInt) clearInterval(memInt);
+        if (typeof scrInt !== 'undefined' && scrInt) clearInterval(scrInt);
+        if (typeof voidShuffleInterval !== 'undefined' && voidShuffleInterval) clearInterval(voidShuffleInterval);
+
         hide('solo-question-screen'); hide('scr-game-area'); hide('solo-review-screen');
         el('solo-btn-start-mem').style.display = 'block'; el('solo-memory-board').innerHTML = '';
         el('btn-scr-start').style.display = 'block';
         activeCat = ""; memActive = false; scrActive = false; voidShuffleInterval = null;
-        document.body.classList.remove('blitz-override-active');
+        document.body.classList.remove('blitz-override-active', 'void-mode-active');
     }
 
     function executeTabSwitch(tabId) {
@@ -1157,7 +1455,7 @@
             let rulesText = "";
             if (memMode === 'easy') rulesText = "• <strong>Scope:</strong> 12 cards mapped inside a 6-pair matrix frame.<br>• <strong>Countdown Limit:</strong> 120s buffer allowance.";
             else if (memMode === 'hard') rulesText = "• <strong>Scope:</strong> 20 cards mapped inside a 10-pair matrix frame.<br>• <strong>Countdown Limit:</strong> 120s buffer allowance.";
-            else if (memMode === 'void') rulesText = "• <strong style='color:var(--accent-rose);'>VOID SHUFFLE ANOMALY:</strong> 12 cards (6 pairs). Every 5 seconds, all face-down assets undergo an automatic shuffle mix. Unresolved configurations flip face-down immediately upon loop execution.<br>• <strong>Countdown Limit:</strong> 45s absolute target failure threshold.";
+            else if (memMode === 'void') rulesText = "• <strong style='color:var(--accent-rose);'>VOID SHUFFLE ANOMALY:</strong> 12 cards (6 pairs). Every 5 seconds, all face-down assets undergo an automatic shuffle mix.<br>• <strong>Countdown Limit:</strong> 45s absolute target failure threshold.";
 
             el('popup-cat-desc').innerHTML = `<div style='text-align:left; background:rgba(15,23,42,0.03); border:1px solid var(--border-color); padding:20px; border-radius:12px; font-size:0.95rem; line-height:1.6; color:var(--text-main);'>${rulesText}</div>`;
 
@@ -1171,9 +1469,9 @@
             el('popup-cat-title').textContent = `Vocabulary Mode: ${scrMode.toUpperCase()}`;
             el('popup-cat-desc').innerHTML = `
                 <div style='text-align:left; background:rgba(15,23,42,0.03); border:1px solid var(--border-color); padding:20px; border-radius:12px; font-size:0.95rem; line-height:1.6; color:var(--text-main);'>
-                    • <strong>Challenge Objective:</strong> Resolve scrambled literal streams within a flat 60s window block.<br>
-                    • <strong style='color:var(--accent-rose);'>STRICT SKIP POLICY:</strong> Skipping a word array deletes it permanently from your current session loop stack. Repentance operations are blocked.<br>
-                    • <strong>Input Optimization:</strong> Input text elements enforce strict automated refocusing parameters back to the cursor caret lines.
+                    • <strong>Challenge Objective:</strong> Reorganize scrambled values within a 60s window block.<br>
+                    • <strong style='color:var(--accent-rose);'>STRICT SKIP POLICY:</strong> Skipping a word array deletes it permanently from your current session loop stack.<br>
+                    • <strong>Input Optimization:</strong> Input text elements enforce strict automated refocusing parameters.
                 </div>
             `;
             el('btn-start-instructions-game').onclick = function() {
@@ -1264,7 +1562,8 @@
     }
 
     function startTriviaTimer() {
-        clearInterval(tInt); tTime = 15; updateTriviaTimer();
+        if (typeof tInt !== 'undefined' && tInt) clearInterval(tInt);
+        tTime = 15; updateTriviaTimer();
         tInt = setInterval(() => {
             tTime--; updateTriviaTimer();
             if(tTime<=0) { clearInterval(tInt); ansTrivia(null, true); }
@@ -1288,7 +1587,7 @@
     }
 
     function evalAndProceed(sel, isCorrect) {
-        clearInterval(tInt);
+        if (typeof tInt !== 'undefined' && tInt) clearInterval(tInt);
         document.querySelectorAll('.solo-opt-btn').forEach(b => b.disabled = true);
         if(!isCorrect) {
             playBuzzer();
@@ -1318,6 +1617,12 @@
         el(`btn-mem-${mode}`).classList.add('active');
         memTarget = mode === 'hard' ? 10 : 6;
         el('solo-mem-pairs').textContent = `0 / ${memTarget}`;
+
+        if(mode === 'void') {
+            document.body.classList.add('void-mode-active');
+        } else {
+            document.body.classList.remove('void-mode-active');
+        }
     }
 
     function executeRealMemoryAllocation() {
@@ -1331,10 +1636,17 @@
         memTime = memMode === 'void' ? 45 : 120;
         el('solo-mem-timer').textContent = `${memTime}s`;
 
+        if(memMode === 'void') {
+            document.body.classList.add('void-mode-active');
+        } else {
+            document.body.classList.remove('void-mode-active');
+        }
+
         let arraySlice = ASSETS.slice(0, memTarget);
         let structuralDeck = [...arraySlice, ...arraySlice].sort(() => Math.random() - 0.5);
         allocateMemoryDomMatrix(structuralDeck);
 
+        if (typeof memInt !== 'undefined' && memInt) clearInterval(memInt);
         memInt = setInterval(() => {
             memTime--; el('solo-mem-timer').textContent = `${memTime}s`;
             if(memTime <= 0) endMemGame(false);
@@ -1345,11 +1657,19 @@
 
     function allocateMemoryDomMatrix(currentDeckLayout) {
         const board = el('solo-memory-board');
-        board.style.gridTemplateColumns = `repeat(${memMode === 'hard' ? 5 : 4}, 75px)`;
+
+        if (memMode === 'hard') {
+            board.style.gridTemplateColumns = `repeat(5, 75px)`;
+        } else if (memMode === 'void') {
+            board.style.gridTemplateColumns = `repeat(4, var(--void-card-w))`;
+        } else {
+            board.style.gridTemplateColumns = `repeat(4, 75px)`;
+        }
+
         board.innerHTML = '';
         currentDeckLayout.forEach((sym, index) => {
             const card = document.createElement('div'); card.classList.add('mem-card');
-            card.innerHTML = `<div class="back">?</div><div class="front">${sym}</div>`;
+            card.innerHTML = `<div class="back">✨</div><div class="front">${sym}</div>`;
             card.dataset.symbol = sym; card.dataset.indexID = index;
             card.addEventListener('click', flipMemCard);
             board.appendChild(card);
@@ -1357,10 +1677,10 @@
     }
 
     function initVoidShuffleLoop() {
-        if(voidShuffleInterval) clearInterval(voidShuffleInterval);
+        if(typeof voidShuffleInterval !== 'undefined' && voidShuffleInterval) clearInterval(voidShuffleInterval);
         voidShuffleInterval = setInterval(() => {
             if (!memActive) return;
-            showToast("VOID ROTATION: Scrambling uncommitted patterns!");
+            showToast("VOID ROTATION: Scrambling uncommitted cosmic positions!");
 
             let cardsDom = Array.from(document.querySelectorAll('.mem-card'));
             let unresolvedLayoutData = [];
@@ -1385,7 +1705,7 @@
             const board = el('solo-memory-board'); board.innerHTML = '';
             finalMergedDeckPositions.forEach((dataNode, idx) => {
                 const card = document.createElement('div'); card.classList.add('mem-card');
-                card.innerHTML = `<div class="back">?</div><div class="front">${dataNode.symbol}</div>`;
+                card.innerHTML = `<div class="back">✨</div><div class="front">${dataNode.symbol}</div>`;
                 card.dataset.symbol = dataNode.symbol; card.dataset.indexID = idx;
                 if(dataNode.matched) {
                     card.style.opacity = '0.2'; card.style.pointerEvents = 'none'; card.classList.add('flipped');
@@ -1427,7 +1747,9 @@
     }
 
     function endMemGame(isWin) {
-        clearInterval(memInt); clearInterval(voidShuffleInterval); memActive = false; voidShuffleInterval = null;
+        if (typeof memInt !== 'undefined' && memInt) clearInterval(memInt);
+        if (typeof voidShuffleInterval !== 'undefined' && voidShuffleInterval) clearInterval(voidShuffleInterval);
+        memActive = false; voidShuffleInterval = null;
         memCompleted[memMode] = true; el(`btn-mem-${memMode}`).textContent += " [SAVED]";
         el('btn-mem-easy').disabled = memCompleted.easy; el('btn-mem-hard').disabled = memCompleted.hard; el('btn-mem-void').disabled = memCompleted.void;
         el('solo-btn-start-mem').style.display = 'block';
@@ -1438,6 +1760,7 @@
         let scoreAllocation = (memPairs * basePairMultiplier) + (isWin ? memTime * 8 : 0);
         soloPlayer.score += scoreAllocation; el('solo-nav-score').textContent = soloPlayer.score;
 
+        document.body.classList.remove('void-mode-active');
         hide('solo-board-screen');
         el('solo-review-title').textContent = isWin ? "Matrix Match Reconciled!" : "Countdown Terminal Depletion!";
         el('solo-cat-total-score').textContent = `+${scoreAllocation} PTS`;
@@ -1473,6 +1796,7 @@
         };
 
         nextScrWord();
+        if (typeof scrInt !== 'undefined' && scrInt) clearInterval(scrInt);
         scrInt = setInterval(() => { scrTime--; el('scr-timer').textContent = `${scrTime}s`; if(scrTime <= 0) endScrGame(); }, 1000);
     }
 
@@ -1501,7 +1825,8 @@
     function skipScrWord() { if(scrActive) { playClick(); nextScrWord(); } }
 
     function endScrGame() {
-        clearInterval(scrInt); scrActive = false;
+        if (typeof scrInt !== 'undefined' && scrInt) clearInterval(scrInt);
+        scrActive = false;
         scrCompleted[scrMode] = true; el(`btn-scr-${scrMode}`).textContent += " [SAVED]";
         el('btn-scr-easy').disabled = scrCompleted.easy; el('btn-scr-hard').disabled = scrCompleted.hard;
         hide('scr-game-area'); el('btn-scr-start').style.display = 'block';
@@ -1518,172 +1843,13 @@
     function returnToSoloBoard() { hide('solo-review-screen'); show('solo-board-screen'); renderTriviaBoard(); }
 
     // ==========================================
-    // GROUP MULTI OPERATION INFRASTRUCTURE (HOST ACTIONS PANEL)
+    // MULTI GROUP CONTROLLERS
     // ==========================================
-    const gameMetadata = {
-        "Kusina at Lamesa": "Mga lutong Pinoy, paboritong sawsawan, at kwento sa likod ng hapag-kainan.",
-        "Viral Pinoy Memes": "Mga iconic at nakakatawang linya o video na yumanig sa internet ng Pilipinas.",
-        "Brain Twisters": "Logic puzzles at mind-bending riddles para sa mga mabilis mag-isip.",
-        "Nature & Earth": "Tungkol sa mga bulkan, bagyo, kakaibang hayop, at likas na yaman ng daigdig.",
-        "Wika at Katutubo": "Makukulay na salitang Tagalog, sawikain, at kulturang pamana.",
-        "Sinaunang Pinas": "Pre-colonial era, mga datu, ginto, at pamumuhay bago dumating ang mga Kastila.",
-        "Bagong Tipan (NT)": "Mga kwento, milagro, at sulat ng mga Apostol sa Bagong Tipan ng Bibliya.",
-        "Retro Gaming": "Classic consoles, Family Computer era, at mga maalamat na laro ng nakaraan.",
-        "Social Media Trends": "Hashtags, content layouts, at mga trending algorithms ngayon.",
-        "Pinoy Superheroes": "Mga lokal na komiks masterpieces, kapangyarihan, at mga bida sa telebisyon.",
-        "K-Drama & Hallyu": "Sikat na Korean series, K-pop milestones, at cultural waves na patok sa bansa.",
-        "Tech & Gadgets": "Artificial Intelligence breakthroughs, computing systems, at mobile hardware trends.",
-        "Tusok-Tusok Master": "Mga street food classics at inihaw sa kanto.",
-        "Batang 90s Kalye": "Mga paboritong larong kalye ng mga kabataan bago magkaroon ng internet.",
-        "OPM Hits": "Mga sikat na kanta, banda, at mang-aawit ng Original Pilipino Music."
-    };
-
-    const gameData = {
-        "Kusina at Lamesa": [
-            { q: "Ano ang tawag sa tradisyunal na paraan ng pagluluto ng Pinoy kung saan tinatapa o pinausukan ang karne o isda gamit ang kahoy?", options: ["Pasingaw", "Asado", "Pinausukan / Tinapa", "Nilaga"], ans: "C" },
-            { q: "Ang sikat na prutas na tinaguriang 'King of Fruits' sa Mindanao na kilala sa matapang na amoy ngunit napakatamis na lasa?", options: ["Marang", "Durian", "Suha", "Mangosteen"], ans: "B" },
-            { q: "Kapag ang ulam ay Sinigang, ano ang pambansang sawsawan na may kasamang sili at kalamansi ang madalas ihanda sa tabi?", options: ["Suka", "Patis", "Toyo", "Bagoong Balayan"], ans: "B" },
-            { q: "Aling tanyag na kakanin mula sa malagkit na kanin ang niluluto sa loob ng kawayan tuwing panahon ng Paskuhan?", options: ["Bibingka", "Puto Bumbong", "Kutsinta", "Sapin-sapin"], ans: "B" },
-            { q: "Ano ang sikretong sahog sa tunay na Batangas Lomi na nagpapakapal ng sabaw nito nang husto?", options: ["Gawgaw o Cornstarch", "Binateng Itlog", "Gatas na Evaporada", "Nilagawang Kalabasa"], ans: "A" }
-        ],
-        "Viral Pinoy Memes": [
-            { q: "Sino ang sikat na personalidad na laging nagiging meme tuwing sasapit ang Setyembre dahil sa kanyang mga maagang Pamaskong kanta?", options: ["Rey Valera", "Jose Mari Chan", "Gary Valenciano", "Ogie Alcasid"], ans: "B" },
-            { q: "Anong hayop ang naging viral sa social media dahil sa tunog nitong parang tumatawa ng 'Gusto ko na sumuko'?", options: ["Ang Viral na Tupa", "Ang Umiiyak na Pusa", "Ang Tumatawang Palaka", "Ang Sumisigaw na Kambing"], ans: "D" },
-            { q: "Anong iconic na linya ng isang bata sa interview ang naging sagot ng bayan kapag tinatanong kung bakit wala pa silang jowa o pera?", options: ["'Bawal po lumabas'", "'Nasa puso ko po'", "'Ewan ko, dumedede pa ako niyan'", "'Gusto ko na maging patatas'"], ans: "C" },
-            { q: "Kapag sinabi mong 'Ikaw na ang main character ngayon,' anong trending local soundtrack ang madalas itugtog sa TikTok para sa'yo?", options: ["Pantropiko", "Salamin, Salamin", "Gento", "Raining in Manila"], ans: "B" },
-            { q: "Ano ang ibig sabihin ng viral internet phrase na 'Delulu' na hango sa salitang Ingles na madalas gamitin ng kabataan ngayon?", options: ["Seryoso sa buhay", "Delusional o mapangpantasya", "Mabilis magalit", "Laging tulog"], ans: "B" }
-        ],
-        "Brain Twisters": [
-            { q: "May pitong kapatid na lalaki sa isang pamilya, at ang bawat isa sa kamila ay may isang kapatid na babae. Ilan silang magkakapatid sa kabuuan?", options: ["7", "8", "14", "9"], ans: "B" },
-            { q: "Ano ang mayroon sa dulo ng isang 'Bahaghari' na makikita mo rin sa simula ng salitang 'Ilog'?", options: ["Ginto", "Ulan", "Letrang 'I'", "Tubig"], ans: "C" },
-            { q: "Kung ang isang eroplano ay bumagsak nang sakto sa border ng Pilipinas at Malaysia, saan ililibing ang mga nakaligtas?", options: ["Sa Pilipinas", "Sa Malaysia", "Sa neutral waters", "Bawal ilibing ang mga buhay/nakaligtas"], ans: "D" },
-            { q: "Ano ang lumalaki kapag binabawasan mo, pero lumiliit kapag dinadagdagan mo?", options: ["Butas", "Utang", "Kandila", "Lobo"], ans: "A" },
-            { q: "Anong buwan sa isang taon ang mayroon dalawampu't walong (28) araw?", options: ["Pebrero lang", "Pebrero tuwing leap year lang", "Lahat ng buwan ay may 28 araw", "Walang buwan"], ans: "C" }
-        ],
-        "Nature & Earth": [
-            { q: "Anong bulkang hugis 'perfect cone' sa Albay ang kilala sa kasaysayan dahil sa pinakamalubhang pagsabog nito noong 1814?", options: ["Bulkang Taal", "Bulkang Kanlaon", "Bulkang Mayon", "Bulkang Pinatubo"], ans: "C" },
-            { q: "Ano ang tawag sa pinakamalaking structural dynamic ocean current system sa mundo na matatagpuan sa Pacific Ocean?", options: ["Kuroshio Current", "The Great Barrier", "Mariana Drift", "Ring of Fire"], ans: "A" },
-            { q: "Anong pambihira at endangered na ibon sa bansa ang itinuturing na isa sa pinakamalaking agila sa buong mundo pagdating sa wing surface?", options: ["Haribon / Philippine Eagle", "Kalaw", "Tarictic Hornbill", "Lawin"], ans: "A" },
-            { q: "Anong gas sa Earth's stratosphere ang humaharang sa mapanganib na ultraviolet (UV) rays mula sa sikat ng araw?", options: ["Carbon Monoxide", "Ozone", "Methane", "Argon"], ans: "B" },
-            { q: "Ano ang tawag sa natural phenomenon kung saan nagliliwanag ang dagat sa gabi dahil sa mga microscopic organisms na nagre-react sa alon?", options: ["Bioluminescence", "Photosynthesis", "Aurora Marine", "Phosphorescence"], ans: "A" }
-        ],
-        "Wika at Katutubo": [
-            { q: "Ano ang kahulugan ng sawikain o idyomang 'Mababaw ang luha' ng isang tao?", options: ["Madaling umiyak", "Maraming pera", "Mabilis makalimot", "Laging masaya"], ans: "A" },
-            { q: "Ano ang katutubong lumang sistema ng pagsulat ng mga Pilipino bago pa man dumating ang mga dayuhang Kastila?", options: ["Alibata", "Baybayin", "Sanskrit", "Hieroglyphics"], ans: "B" },
-            { q: "Ano ang ibig sabihin ng malalim na salitang Tagalog na 'Anluwage' sa lumang hanapbuhay?", options: ["Guro", "Magsasaka", "Karpintero", "Mangingisda"], ans: "C" },
-            { q: "Aling epiko ng mga Maranao ang itinuturing na isa sa pinakamahabang pasalitang panitikan sa buong kasaysayan ng Pilipinas?", options: ["Biag ni Lam-ang", "Darangen", "Ibalon", "Hinilawod"], ans: "B" },
-            { q: "Ano ang tinutukoy ng salitang 'Salimpapaw' sa modernong transportasyon?", options: ["Barko", "Tren", "Eroplano", "Submarine"], ans: "C" }
-        ],
-        "Sinaunang Pinas": [
-            { q: "Ano ang tawag sa gintong sash o belt artifact na nadiskubre sa Surigao na nagpapatunay ng marangyang buhay ng sinaunang Pilipino?", options: ["Surigao Treasure Gold Halos", "Agusan Image", "Butuan Golden Sash", "Surigao Golden Sash"], ans: "D" },
-            { q: "Sino ang kilalang pinuno ng Mactan na nagtanggol sa kanyang teritoryo laban sa pananakop ni Ferdinand Magellan noong 1521?", options: ["Rajah Humabon", "Lapulapu", "Rajah Sulayman", "Datu Puti"], ans: "B" },
-            { q: "Ano ang tawag sa sasakyang pandagat ng mga sinaunang Pilipino na ginagamit sa kalakalan at digmaan, na naging hango rin sa salitang 'Barangay'?", options: ["Galleon", "Balangay", "Caracoa", "Junk"], ans: "B" },
-            { q: "Anong uri ng panlipunang uri (social class) ang tinutukoy ng salitang 'Maharlika' sa sinaunang Luzon?", options: ["Mga Alipin", "Mga Malayang Tao at Mandirigma", "Mga Datu at Lakan", "Mga Dayuhang Mangangalakal"], ans: "B" },
-            { q: "Sino ang pinuno ng Bohol na nakipag-sandugo (Blood Compact) sa Kastilang si Miguel Lopez de Legazpi noong 1565?", options: ["Rajah Tupas", "Datu Sikatuna", "Rajah Lakandula", "Datu Bankaw"], ans: "B" }
-        ],
-        "Bagong Tipan (NT)": [
-            { q: "Sino ang sumulat ng Aklat ng mga Gawa (Acts of the Apostles) na isa ring manggagamot o doktor sa kasulatan?", options: ["Mateo", "Juan", "Lucas", "Marcos"], ans: "C" },
-            { q: "Sa anong lungsod unang tinawag na mga 'Kristiyano' ang mga tagasunod ng Panginoong Hesus?", options: ["Jerusalem", "Antioquia (Antioch)", "Damasco", "Roma"], ans: "B" },
-            { q: "Sino ang Apostol na kilala sa pag-aalinlangan (doubting) hangga't hindi niya nakikita at nahahawakan ang sugat ng muling nabuhay na Hesus?", options: ["Pedro", "Tomas", "Andres", "Santiago"], ans: "B" },
-            { q: "Ilang sulat o epistola sa Bagong Tipan ang kabuuang kinikilala na isinulat ni Apostol Pablo?", options: ["7 sulat", "12 sulat", "13 o 14 na sulat", "21 sulat"], ans: "C" },
-            { q: "Sino ang pinakaunang Kristiyanong martir na pinagbabato hanggang sa mamatay dahil sa kanyang matapang na pangangaral sa harap ng Sanedrin?", options: ["Esteban (Stephen)", "Felipe", "Santiago", "Timoteo"], ans: "A" }
-        ],
-        "Retro Gaming": [
-            { q: "Anong sikat na 8-bit console ng Nintendo ang gumamit ng mga hugis parihabang cartridges na kailangang 'i-hipan' kapag ayaw gumana?", options: ["Sega Mega Drive", "Family Computer / NES", "Game Boy", "Atari 2600"], ans: "B" },
-            { q: "Sino ang lumikha at nagdisenyo ng maalamat na arcade game na 'Pac-Man' para sa kumpanyang Namco noong 1980?", options: ["Shigeru Miyamoto", "Toru Iwatani", "Hideo Kojima", "Hironobu Sakaguchi"], ans: "B" },
-            { q: "Anong kulay ng sumbrero ang isinusuot ni Luigi, ang kilalang kapatid ng pambansang karakter na si Mario?", options: ["Pula", "Asul", "Berde", "Dilaw"], ans: "C" },
-            { q: "Sa classic game na Tetris, ilang bloke (squares) ang bumubuo sa bawat isang gumagalaw na hugis o piraso?", options: ["3 bloke", "4 na bloke", "5 bloke", "6 na bloke"], ans: "B" },
-            { q: "Anong console ng Sony ang itinuturing na pinakamabentang video game console sa buong kasaysayan ng mundo?", options: ["PlayStation 1", "PlayStation 2", "PlayStation 4", "PlayStation 5"], ans: "B" }
-        ],
-        "Social Media Trends": [
-            { q: "Anong video platform ang nagpasikat ng format na maikli at vertical na content na kalaunan ay kinopya ng YouTube (Shorts) at Instagram (Reels)?", options: ["Vine", "TikTok", "Snapchat", "Tumblr"], ans: "B" },
-            { q: "Ano ang tawag sa metric control panel setup na nagpapakita kung ilang tao ang nakakita, nag-click, at nag-share ng iyong profile posts?", options: ["Insights / Analytics", "Feed Engine", "Algorithmic Filter", "Engagement Hub"], ans: "A" },
-            { q: "Anong simbolo ang ginagamit sa social media para mag-grupo ng mga trending topics upang madaling mahanap ng mga user?", options: ["@ (At sign)", "# (Hashtag)", "$ (Dollar sign)", "& (Ampersand)"], ans: "B" },
-            { q: "Anong sikat na digital avatar asset trend ang gumamit ng blockchain technology para magbenta ng mga mamahaling larawan ng unggoy online?", options: ["NFT (Non-Fungible Token)", "Metaverse Skin", "AI Render Art", "Bitmoji Pro"], ans: "A" },
-            { q: "Kapag ang isang video ay mabilis na kumalat sa buong mundo sa loob ng ilang oras, ano ang unibersal na tawag dito?", options: ["Trending Stream", "Viral", "Boosted Content", "Syndicated Post"], ans: "B" }
-        ],
-        "Pinoy Superheroes": [
-            { q: "Sino ang maalamat na Pilipinong nobelista at taga-guhit na lumikha sa tanyag na karakter na si Darna at Captain Barbell?", options: ["Mars Ravelo", "Carlo J. Caparas", "Francisco Coching", "Larry Alcala"], ans: "A" },
-            { q: "Anong mahiwagang bagay ang kailangang lunukin ni Narda upang siya ay magbago ng anyo at maging si Darna?", options: ["Isang Gintong Singsing", "Isang Puting Bato", "Isang Mahiwagang Kristal", "Isang Pulang Hiyas"], ans: "B" },
-            { q: "Sino ang superhero na nakakakuha ng pambihirang lakas tuwing hahawakan niya ang isang mahiwagang sandata na bigay ng mga engkanto?", options: ["Lastikman", "Captain Barbell", "Panday", "Pedro Penduko"], ans: "C" },
-            { q: "Ano ang natatanging kapangyarihan ng superhero na si Lastikman na nilikha rin para sa komiks?", options: ["Nakakalipad sa kalawakan", "Nababago ang anyo at kayang mag-stretch ng katawan parang goma", "Nakakapag-basa ng isip", "Nakahihinga sa ilalim ng dagat"], ans: "B" },
-            { q: "Sino ang mortal na kaaway at tanyag na kontrabida ni Darna na may buhok na binubuo ng mga buhay na ahas?", options: ["Valentina", "Medusa", "Amaya", "Branka"], ans: "A" }
-        ],
-        "K-Drama & Hallyu": [
-            { q: "Anong sikat na 2019 K-Drama ang umiikot sa kwento ng isang South Korean heiress na aksidenteng napunta sa North Korea dahil sa paragliding?", options: ["Goblin", "Crash Landing on You", "Descendants of the Sun", "Itaewon Class"], ans: "B" },
-            { q: "Sino ang sikat na South Korean actor na bumida sa mga tanyag na serye gaya ng 'Legend of the Blue Sea' at 'Boys Over Flowers'?", options: ["Lee Min-ho", "Hyun Bin", "Song Joong-ki", "Park Seo-joon"], ans: "A" },
-            { q: "Aling K-Pop group ang gumawa ng kasaysayan bilang kauna-unahang grupo na nanguna sa Billboard Hot 100 chart gamit ang kantang 'Dynamite'?", options: ["EXO", "BIGBANG", "BTS", "BLACKPINK"], ans: "C" },
-            { q: "Ano ang tawag sa tradisyunal na kasuotan ng mga Koreano na madalas makita sa mga makasaysayang serye o Historical K-Dramas?", options: ["Kimono", "Hanbok", "Cheongsam", "Baro't Saya"], ans: "B" },
-            { q: "Anong Netflix thriller K-Drama ang naging isang pandaigdigang phenomenon noong 2021 kung saan ang mga karakter ay naglalaro ng pambatang laro para sa pera?", options: ["All of Us Are Dead", "Squid Game", "Sweet Home", "The Glory"], ans: "B" }
-        ],
-        "Tech & Gadgets": [
-            { q: "Ano ang buong kahulugan ng acronym na 'AI' sa makabagong computer software development?", options: ["Advanced Internet", "Artificial Intelligence", "Automated Interface", "Algorithmic Index"], ans: "B" },
-            { q: "Anong component o piyesa ang tinaguriang 'Brain of the Computer' na siyang nagpoproseso ng lahat ng basic commands?", options: ["RAM", "Hard Drive", "CPU (Central Processing Unit)", "Graphics Card"], ans: "C" },
-            { q: "Anong unibersal na connection standard ang ginagamit na ngayon sa halos lahat ng bagong smartphones at laptops para sa charging at data transfer?", options: ["Micro-USB", "Lightning", "USB Type-C", "Mini-USB"], ans: "C" },
-            { q: "Ano ang tawag sa tech system architecture na nagpapahintulot sa iyo na mag-imbak ng files sa internet sa halip na sa physical hard drive mo?", options: ["Cloud Computing / Storage", "Local Server", "Virtual Box", "Cyber Drive"], ans: "A" },
-            { q: "Ilang bits (binary digits) ang bumubuo sa eksaktong isang (1) Byte ng data storage system?", options: ["4 bits", "8 bits", "16 bits", "32 bits"], ans: "B" }
-        ],
-        "Tusok-Tusok Master": [
-            { q: "Ano ang tawag sa inihaw na dugo ng baboy na hiniwa nang hugis square o rectangle?", options: ["Betamax", "Adidas", "Helmet", "Walkman"], ans: "A" },
-            { q: "Ang paboritong street food na 'Kwek-Kwek' ay gawa sa anong uri ng itlog?", options: ["Itlog ng Manok", "Itlog ng Pugo", "Itlog ng Itik", "Itlog ng Pabo"], ans: "B" },
-            { q: "Ano ang ibig sabihin ng 'Adidas' sa mundo ng street food sa Pilipinas?", options: ["Ulo ng manok", "Bituka ng baboy", "Paa ng manok", "Balat ng baboy"], ans: "C" },
-            { q: "Anong klaseng sawsawan ang matamis, kulay brown, at paboritong ipares sa Fishball?", options: ["Spicy Suka", "Manong's Sauce", "Toyo-Mansi", "Mang Tomas"], ans: "B" },
-            { q: "Ano ang tawag sa inihaw na bituka ng manok na paboritong pulutan o meryenda?", options: ["Isaw", "Tenga", "Proben", "Kikiam"], ans: "A" }
-        ],
-        "Batang 90s Kalye": [
-            { q: "Sa larong Tumbang Preso, ano ang pangunahing bagay na binabantayan ng 'Taya'?", options: ["Tsinelas", "Barya", "Lata", "Bola"], ans: "C" },
-            { q: "Anong sikat na laro ang nangangailangan mong tumalon-talon sa mga iginuhit na kahon sa lupa gamit ang isang paa?", options: ["Luksong Baka", "Piko", "Patintero", "Chinese Garter"], ans: "B" },
-            { q: "Sa larong Tagu-taguan, ano ang unang sinisigaw ng taya bago siya magsimulang maghanap?", options: ["'Ready or not, here I come!'", "'Tagu-taguan, maliwanag ang buwan...'", "'Sino ang hindi nakatago, patay!'", "'Isa, dalawa, tumatlo, aswang!'"], ans: "B" },
-            { q: "Ilang maliliit na butas (holes) meron ang isang standard na sungka board, hindi kasama ang dalawang malaking 'bahay' sa dulo?", options: ["10", "12", "14", "16"], ans: "C" },
-            { q: "Sa larong Patintero, ano ang tawag sa taya na may karapatang tumakbo sa pinakagitnang linya pahaba?", options: ["Haring taya", "Patotot", "Tukador", "Bantay-Sarado"], ans: "B" }
-        ],
-        "OPM Hits": [
-            { q: "Anong tanyag na OPM band ang kumanta ng mga sikat na awiting 'Ang Huling El Bimbo', 'Ligaya', at 'Magasin'?", options: ["Parokya ni Edgar", "Rivermaya", "Eraserheads", "Sponge Cola"], ans: "C" },
-            { q: "Sino ang kinikilalang 'Asia's Songbird' at isa sa mga pinakamagaling na mang-aawit sa kasaysayan ng Pilipinas?", options: ["Lea Salonga", "Regine Velasquez", "Sarah Geronimo", "Lani Misalucha"], ans: "B" },
-            { q: "Anong sikat na P-Pop boy group ang nagpasikat ng mga hit songs na 'Gento', 'MAPA', at 'Bazinga'?", options: ["BGYO", "Alamat", "SB19", "1st.One"], ans: "C" },
-            { q: "Sino ang naging orihinal na bokalista (vocalist) ng bandang Rivermaya bago siya naging matagumpay na solo artist?", options: ["Rico Blanco", "Bamboo Mañalac", "Ely Buendia", "Chito Miranda"], ans: "B" },
-            { q: "Kaninong sikat na boses nagmula ang paboritong Christmas anthem ng Pilipinas na 'Christmas In Our Hearts'?", options: ["Gary Valenciano", "Martin Nievera", "Ariel Rivera", "Jose Mari Chan"], ans: "D" }
-        ]
-    };
-
-    const divineInterventions = [
-        { label: "Bonus Question 1", q: "LUMANG TIPAN RIDDLE: Isa akong siyudad na madalas mabanggit sa kasulatan kung saan ang ibig sabihin ng aking pangalan ay 'House of Bread'. Isang makasaysayang kapanganakan ang naganap dito. Anong siyudad ako?", ans: "BETLEHEM (Bethlehem)" },
-        { label: "Bonus Question 2", q: "CHURCH HISTORY TRIVIA: Noong taong 1521, si Martin Luther ay ipinatawag sa harap ng isang opisyal na asembleya ng Holy Roman Empire para panagutan ang kanyang mga isinulat na reporma. Ano ang tawag sa makasaysayang pulong na ito?", ans: "DIET OF WORMS" }
-    ];
-
-    const audienceIntermissions = [
-        { q: "AUDIENCE RIDDLE: Mayroon akong mga susi (keys) ngunit wala akong mga pinto. Mayroon akong space pero walang kwarto. Pwede mo akong pasukin (enter) pero bawal kang lumabas. Ano ako?", ans: "KEYBOARD ng Computer" },
-        { q: "AUDIENCE RIDDLE: Lumalakad ako kahit walang paa. Umiiyak ako kahit walang mata. Tumatakbo ako kapag mainit ang panahon. Ano ako?", ans: "YELO (Ice)" },
-        { q: "AUDIENCE RIDDLE: Hindi hayop, hindi tao, pero may mga dahon (leaves). Binubuksan pero hindi pinto. Ano ako?", ans: "AKLAT (Book)" }
-    ];
-
-    const finalBossData = {
-        q: "🔥 FINAL BOSS: Isulat sa papel! Ano ang pangalan ng unang aklat sa Bibliya na HINDI hango sa pangalan ng tao, kundi sa isang makasaysayang kaganapan ng paglikas?",
-        ans: "EXODUS (Exodo)"
-    };
-
-    let teams = [], categoryWinners = {}, activeCategory = "", activeQuestionIndex = 0, activeQuestionAnswered = false, selectedRandomCategory = "";
-    let categoryStartScores = [];
-    let activeModifiers = { silent: false, speed: false };
-    let blitzTimeLeft = 7, blitzInterval = null;
-    let gameDurationSeconds = 0, gameClockInterval = null;
-    let nextCategoryBlitz = false;
-
-    function initGameClock() {
-        if(gameClockInterval) return;
-        show('game-session-clock-wrapper');
-        gameClockInterval = setInterval(() => {
-            gameDurationSeconds++;
-            const mins = Math.floor(gameDurationSeconds / 60).toString().padStart(2, '0');
-            const secs = (gameDurationSeconds % 60).toString().padStart(2, '0');
-            el('game-session-clock-wrapper').textContent = `⏱️ Execution Runtime: ${mins}:${secs}`;
-        }, 1000);
-    }
-
     function toggleModifier(type) {
         if (systemInteractionLock) return;
         playClick(); activeModifiers[type] = !activeModifiers[type];
         const targetEl = el(`mod-${type}`);
+
         if(type === 'silent') {
             targetEl.className = `mod-pill ${activeModifiers.silent ? 'active-silent' : ''}`;
             targetEl.textContent = `🤫 Silent Disciple: ${activeModifiers.silent ? 'ACTIVE' : 'INACTIVE'}`;
@@ -1714,7 +1880,7 @@
             const val = el(`team-name-${i}`).value.trim();
             teams.push({ name: val ? val : `Team ${i}`, score: 0 });
         }
-        el('main-subtitle').textContent = "Live Console Session Running";
+        el('main-subtitle').textContent = isPracticeMode ? "Live Sandbox Training Active" : "Live Console Session Running";
         hide('setup-view'); show('top-nav-view');
         initGameClock(); buildMasterSheet(); switchTab('board');
     }
@@ -1731,38 +1897,55 @@
             el('nav-sheet').classList.add('active'); show('master-sheet-view');
         } else {
             el('nav-board').classList.add('active');
-            if (activeCategory) { show('questions-view'); }
-            else { rollBlitzChance(); renderCategories(); show('categories-view'); }
+            if (activeCategory) {
+                show('questions-view');
+            } else {
+                rollBlitzChance(); renderCategories(); show('categories-view');
+
+                // RESTORE AMBIENT SILENT THEME IF ACTIVE UPON DISMISSING QUESTION NODES
+                if(activeModifiers.silent) {
+                    document.body.classList.add('silent-override-active');
+                } else {
+                    document.body.classList.remove('silent-override-active');
+                }
+            }
         }
     }
 
     function buildMasterSheet() {
         const sel = el('ms-cat-select');
         sel.innerHTML = '<option value="">-- Isolate Target --</option>';
-        for (const cat in gameData) { sel.innerHTML += `<option value="${cat}">${cat}</option>`; }
+        const activeBank = isPracticeMode ? practiceGameData : gameData;
+        for (const cat in activeBank) { sel.innerHTML += `<option value="${cat}">${cat}</option>`; }
         sel.innerHTML += `<option value="BONUS">🔥 System Intervention Core</option>`;
     }
 
     function updateMasterSheet() {
         const cat = el('ms-cat-select').value;
         const content = el('ms-cat-content'); content.innerHTML = ""; if(!cat) return;
+        const activeBank = isPracticeMode ? practiceGameData : gameData;
+        const targetBonus = isPracticeMode ? practiceDivineInterventions : divineInterventions;
+        const targetAudience = isPracticeMode ? practiceAudienceIntermissions : audienceIntermissions;
 
         if(cat === "BONUS") {
             let diHtml = `<div class="ms-category" style="border-left-color: var(--accent-purple);"><h3 style="color:var(--accent-purple); margin-top:0;">🔥 Divine Core</h3>`;
-            divineInterventions.forEach(item => { diHtml += `<div><strong>${item.label}:</strong> ${item.q}</div><div class="ms-ans" style="color:var(--accent-purple);">Ans: ${item.ans}</div><br>`; });
+            targetBonus.forEach(item => { diHtml += `<div><strong>${item.label}:</strong> ${item.q}</div><div class="ms-ans" style="color:var(--accent-purple);">Ans: ${item.ans}</div><br>`; });
             diHtml += `</div><div class="ms-category" style="border-left-color: var(--accent-blue);"><h3 style="color:var(--accent-blue); margin-top:0;">👥 Crowd Core</h3>`;
-            audienceIntermissions.forEach(item => { diHtml += `<div><strong>Riddle:</strong> ${item.q}</div><div class="ms-ans" style="color:var(--accent-blue);">Ans: ${item.ans}</div><br>`; });
+            targetAudience.forEach(item => { diHtml += `<div><strong>Riddle:</strong> ${item.q}</div><div class="ms-ans" style="color:var(--accent-blue);">Ans: ${item.ans}</div><br>`; });
             diHtml += '</div>'; content.innerHTML = diHtml;
         } else {
             let html = `<div class="ms-category"><h3 style="margin-top:0; color:var(--text-main);">${cat}</h3>`;
-            gameData[cat].forEach((item, idx) => { html += `<div><strong>${idx + 1}. ${item.q}</strong></div><div class="ms-ans" style="color:var(--accent-emerald);">Answer Key: Option ${item.ans}</div><br>`; });
+            activeBank[cat].forEach((item, idx) => { html += `<div><strong>${idx + 1}. ${item.q}</strong></div><div class="ms-ans" style="color:var(--accent-emerald);">Answer Key: Option ${item.ans}</div><br>`; });
             html += '</div>'; content.innerHTML = html;
         }
     }
 
     function rollBlitzChance() {
-        if(!nextCategoryBlitz) {
-            if(Math.random() < 0.20) { nextCategoryBlitz = true; show('blitz-warning-banner'); }
+        if(isPracticeMode) return;
+        // CONTROLLING INTERFACE FLUIDITY METRICS VIA ROLL LOCKS
+        if(!nextCategoryBlitz && hasJustRolled) {
+            hasJustRolled = false;
+            if(Math.random() < 0.15) { nextCategoryBlitz = true; show('blitz-warning-banner'); }
             else { hide('blitz-warning-banner'); }
         }
     }
@@ -1777,7 +1960,9 @@
 
     function renderCategories() {
         const grid = el('categories-grid'); grid.innerHTML = '';
-        for (const cat in gameData) {
+        const activeBank = isPracticeMode ? practiceGameData : gameData;
+
+        for (const cat in activeBank) {
             const card = document.createElement('div');
             let normalizedID = cat.replace(/[^a-zA-Z0-9]/g, "");
             card.id = `card-${normalizedID}`;
@@ -1785,7 +1970,8 @@
             const completed = categoryWinners[cat];
             card.className = `category-card ${completed ? 'completed' : ''}`;
 
-            let innerHTML = `<h3 class="category-title" style="margin:0; color:var(--text-main);">${cat}</h3><span class="category-desc" style="font-size:0.85rem; color:var(--text-muted); margin:8px 0 15px 0;">${gameMetadata[cat] || ""}</span>`;
+            let descriptionText = gameMetadata[cat] || "Practice Simulation Workspace Node";
+            let innerHTML = `<h3 class="category-title" style="margin:0; color:var(--text-main);">${cat}</h3><span class="category-desc" style="font-size:0.85rem; color:var(--text-muted); margin:8px 0 15px 0;">${descriptionText}</span>`;
             if(completed) {
                 innerHTML += `<div><span class="popup-badge" style="background:var(--accent-emerald); color:white; margin:0;">Target Flag: ${categoryWinners[cat]}</span>`;
                 innerHTML += `<br><button class="btn-pu" style="margin-top: 10px; background:rgba(15,23,42,0.05); color:var(--text-main); border:1px solid var(--border-color);" onclick="event.stopPropagation(); toggleCategoryState('${cat}')">🔄 Restore Sector</button></div>`;
@@ -1800,7 +1986,8 @@
 
     function startRandomizer() {
         if (systemInteractionLock) return;
-        const available = Object.keys(gameData).filter(c => !categoryWinners[c]);
+        const activeBank = isPracticeMode ? practiceGameData : gameData;
+        const available = Object.keys(activeBank).filter(c => !categoryWinners[c]);
         if (!available.length) return alert("All array sectors locked or processed.");
 
         systemInteractionLock = true;
@@ -1826,6 +2013,7 @@
             } else {
                 el('btn-randomize').disabled = false;
                 selectedRandomCategory = available[currentIdx];
+                hasJustRolled = true;
                 setTimeout(() => {
                     grid.classList.remove('randomizing-active');
                     triggerAnnouncementPopup(selectedRandomCategory);
@@ -1839,7 +2027,7 @@
     function triggerAnnouncementPopup(catName) {
         el('main-popup-card').className = "popup-card"; el('popup-dynamic-injection-zone').innerHTML = "";
         el('popup-badge-label').textContent = "Engine Locked Result"; el('popup-badge-label').style.background = "var(--accent-blue)";
-        el('popup-cat-title').textContent = catName; el('popup-cat-desc').textContent = gameMetadata[catName] || "";
+        el('popup-cat-title').textContent = catName; el('popup-cat-desc').textContent = gameMetadata[catName] || "Practice Simulation Workspace Node";
         show('popup-standard-actions'); hide('popup-intervention-actions'); hide('popup-scoreboard-actions'); hide('popup-finalboss-actions'); hide('popup-instruction-actions'); hide('popup-abort-warning-actions');
         show('announcement-popup');
     }
@@ -1864,7 +2052,9 @@
     }
 
     function selectDivineBonus(index) {
-        playClick(); const bonus = divineInterventions[index]; hide('di-initial-choice-view');
+        playClick();
+        const targetBonus = isPracticeMode ? practiceDivineInterventions : divineInterventions;
+        const bonus = targetBonus[index]; hide('di-initial-choice-view');
         const scrollBox = el('divine-live-scroll-box');
         scrollBox.innerHTML = `
             <span class="popup-badge" style="background:var(--accent-purple);">MODIFIER: INTERVENTION FORCE (+10 PTS)</span>
@@ -1907,7 +2097,9 @@
     }
 
     function selectAudienceRiddle(index) {
-        playClick(); const riddle = audienceIntermissions[index]; hide('aud-initial-choice-view');
+        playClick();
+        const targetAudience = isPracticeMode ? practiceAudienceIntermissions : audienceIntermissions;
+        const riddle = targetAudience[index]; hide('aud-initial-choice-view');
         const scrollBox = el('aud-live-scroll-box');
         scrollBox.innerHTML = `
             <span class="popup-badge" style="background:var(--accent-blue);">CROWD REWARD VECTOR (+10 PTS)</span>
@@ -1941,9 +2133,10 @@
 
     function startFinalBossQuestion() {
         playSiren(); el('popup-cat-desc').style.display = "none";
+        const targetFB = isPracticeMode ? practiceFinalBossData : finalBossData;
         let html = `<div style="background:rgba(15,23,42,0.03); border:1px solid var(--border-color); padding:20px; border-radius:12px; margin-bottom:20px;">
-            <div style="font-size:1.3rem; font-weight:700; color:var(--accent-rose); line-height:1.5;">${finalBossData.q}</div>
-            <div id='fb-reveal-box' class='hidden' style='margin-top:15px; padding:15px; background:#ffe4e6; border-radius:8px; font-weight:800; color:#9f1239;'>Target Core Key: ${finalBossData.ans}</div>
+            <div style="font-size:1.3rem; font-weight:700; color:var(--accent-rose); line-height:1.5;">${targetFB.q}</div>
+            <div id='fb-reveal-box' class='hidden' style='margin-top:15px; padding:15px; background:#ffe4e6; border-radius:8px; font-weight:800; color:#9f1239;'>Target Core Key: ${targetFB.ans}</div>
         </div><div style="text-align:left;">`;
 
         teams.forEach((t, idx) => {
@@ -1968,7 +2161,7 @@
 
     function closeInterventionPopup() { playClick(); hide('announcement-popup'); el('popup-dynamic-injection-zone').innerHTML = ""; document.querySelectorAll('.category-card').forEach(c => c.classList.remove('random-highlight')); }
 
-    function openScoreboardPopup() {
+    window.openScoreboardPopup = function() {
         if (systemInteractionLock) return;
         playClick(); el('main-popup-card').className = "popup-card";
         el('popup-badge-label').textContent = "MATRIX CONSOLE STATUS"; el('popup-badge-label').style.background = "var(--accent-emerald)";
@@ -1994,11 +2187,11 @@
         scoreRowsHtml += `</tbody></table>`; el('popup-dynamic-injection-zone').innerHTML = scoreRowsHtml;
     }
 
-    function adjPopScore(idx, amt) { teams[idx].score = Math.max(0, teams[idx].score + amt); renderScoreboardPopupHTML(); }
-    function closeScoreboardPopup() { playClick(); hide('announcement-popup'); el('popup-dynamic-injection-zone').innerHTML = ""; }
-    function triggerReSpin() { playClick(); hide('announcement-popup'); startRandomizer(); }
+    window.adjPopScore = function(idx, amt) { teams[idx].score = Math.max(0, teams[idx].score + amt); renderScoreboardPopupHTML(); }
+    window.closeScoreboardPopup = function() { playClick(); hide('announcement-popup'); el('popup-dynamic-injection-zone').innerHTML = ""; }
+    window.triggerReSpin = function() { playClick(); hide('announcement-popup'); startRandomizer(); }
 
-    function closeAnnouncementPopup(launchCategory) {
+    window.closeAnnouncementPopup = function(launchCategory) {
         playClick(); hide('announcement-popup');
         if(launchCategory && selectedRandomCategory) openCategory(selectedRandomCategory);
         else document.querySelectorAll('.category-card').forEach(c => c.classList.remove('random-highlight'));
@@ -2015,10 +2208,16 @@
             nextCategoryBlitz = false; hide('blitz-warning-banner');
         }
 
+        // CONTROL STYLING MATRIX VIA SAFE TOOGLES
         if (activeModifiers.speed) {
+            document.body.classList.remove('silent-override-active');
             document.body.classList.add('blitz-override-active');
+        } else if (activeModifiers.silent) {
+            document.body.classList.remove('blitz-override-active');
+            document.body.classList.add('silent-override-active');
         } else {
             document.body.classList.remove('blitz-override-active');
+            document.body.classList.remove('silent-override-active');
         }
 
         switchTab('board'); renderQuestionSlide(); renderEmbeddedScoringDashboard();
@@ -2028,10 +2227,10 @@
         clearBlitzInterval();
         if (!activeModifiers.speed) {
             hide('blitz-timer-container');
-            document.body.classList.remove('blitz-override-active');
             return;
         }
 
+        document.body.classList.remove('silent-override-active');
         document.body.classList.add('blitz-override-active');
         blitzTimeLeft = 7; show('blitz-timer-container'); updateBlitzTimerUI();
 
@@ -2039,7 +2238,8 @@
             blitzTimeLeft--; updateBlitzTimerUI();
             if (blitzTimeLeft <= 0) {
                 clearBlitzInterval(); playBuzzer();
-                if (activeQuestionIndex < gameData[activeCategory].length - 1) {
+                const activeBank = isPracticeMode ? practiceGameData : gameData;
+                if (activeQuestionIndex < activeBank[activeCategory].length - 1) {
                     alert("⏳ MATRIX TIMEOUT BUFFER DEPLETED: Proceeding to alternative array structure slide node."); changeQuestionSlide(1);
                 } else {
                     alert("⏳ TERMINAL BUFFER REFRESH: Final array item exceeded limits. Terminate sector query via confirmation element."); activeQuestionAnswered = true; renderQuestionSlide();
@@ -2049,13 +2249,14 @@
     }
 
     function clearBlitzInterval() {
-        if (blitzInterval) { clearInterval(blitzInterval); blitzInterval = null; }
+        if (typeof blitzInterval !== 'undefined' && blitzInterval) { clearInterval(blitzInterval); blitzInterval = null; }
     }
 
     function updateBlitzTimerUI() { el('blitz-live-bar').style.width = `${(blitzTimeLeft / 7) * 100}%`; el('blitz-live-text').textContent = `COUNTDOWN BUFFER: ${blitzTimeLeft}s`; }
 
     function renderQuestionSlide() {
-        const items = gameData[activeCategory], total = items.length, item = items[activeQuestionIndex];
+        const activeBank = isPracticeMode ? practiceGameData : gameData;
+        const items = activeBank[activeCategory], total = items.length, item = items[activeQuestionIndex];
         el('question-progress-label').textContent = `Array Node Pointer ${activeQuestionIndex + 1} of ${total}`;
 
         const noticeContainer = el('live-modifier-notice-container'); noticeContainer.innerHTML = "";
@@ -2067,7 +2268,14 @@
         item.options.forEach((opt, i) => { optionsHtml += `<div class="option-item" id="opt-btn-${letters[i]}" onclick="evaluateChoice('${letters[i]}')"><strong>${letters[i]})</strong> ${opt}</div>`; });
         optionsHtml += '</div>';
 
-        el('question-body-area').innerHTML = `<div style="font-size:1.5rem; font-weight:700; margin-bottom:25px; line-height:1.4; text-align:left;">${item.q}</div> ${optionsHtml}<div id="slide-answer-box" style="margin-top:20px; padding:15px; background:#d1fae5; border:1px solid var(--accent-emerald); border-radius:8px; color:#065f46; font-weight:800;" class="${activeQuestionAnswered ? '' : 'hidden'}">Decrypted Core Verification Target Key: Option ${item.ans}</div>`;
+        // HIGH VISIBILITY INJECTED TOPIC SECTOR BANNER
+        let sectorIndicatorHtml = `
+            <div style="font-size: 0.95rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; color: var(--accent-blue); margin-bottom: 12px; border-bottom: 1px dashed var(--border-color); padding-bottom: 8px; text-align: left;">
+                📂 CURRENT SECTOR: <span id="slide-category-indicator" style="color: var(--text-main);">${activeCategory}</span>
+            </div>
+        `;
+
+        el('question-body-area').innerHTML = `${sectorIndicatorHtml} <div style="font-size:1.5rem; font-weight:700; margin-bottom:25px; line-height:1.4; text-align:left;">${item.q}</div> ${optionsHtml}<div id="slide-answer-box" style="margin-top:20px; padding:15px; background:#d1fae5; border:1px solid var(--accent-emerald); border-radius:8px; color:#065f46; font-weight:800;" class="${activeQuestionAnswered ? '' : 'hidden'}">Decrypted Core Verification Target Key: Option ${item.ans}</div>`;
         el('btn-prev-slide').disabled = (activeQuestionIndex === 0); el('btn-next-slide').disabled = (activeQuestionIndex === total - 1);
 
         const actionBtn = el('btn-action-slide'); actionBtn.textContent = activeQuestionAnswered ? "Conceal Verification Key" : "Expose Verification Key";
@@ -2076,17 +2284,18 @@
         if (!activeQuestionAnswered) initBlitzTimer(); else hide('blitz-timer-container');
     }
 
-    function evaluateChoice(letter) {
-        const correctLetter = gameData[activeCategory][activeQuestionIndex].ans;
+    window.evaluateChoice = function(letter) {
+        const activeBank = isPracticeMode ? practiceGameData : gameData;
+        const correctLetter = activeBank[activeCategory][activeQuestionIndex].ans;
         const targetElement = el(`opt-btn-${letter}`);
         if (letter === correctLetter) {
             playDing(); clearBlitzInterval(); hide('blitz-timer-container'); targetElement.classList.add('correct'); activeQuestionAnswered = true; show('slide-answer-box');
-            if(activeQuestionIndex === gameData[activeCategory].length - 1) el('btn-finalize-cat').style.display = "block";
+            if(activeQuestionIndex === activeBank[activeCategory].length - 1) el('btn-finalize-cat').style.display = "block";
         } else { targetElement.classList.add('wrong'); playBuzzer(); }
     }
 
-    function handleSlideAction() { activeQuestionAnswered = !activeQuestionAnswered; if(activeQuestionAnswered) { clearBlitzInterval(); hide('blitz-timer-container'); } renderQuestionSlide(); }
-    function changeQuestionSlide(dir) { clearBlitzInterval(); activeQuestionIndex += dir; activeQuestionAnswered = false; renderQuestionSlide(); }
+    window.handleSlideAction = function() { activeQuestionAnswered = !activeQuestionAnswered; if(activeQuestionAnswered) { clearBlitzInterval(); hide('blitz-timer-container'); } renderQuestionSlide(); }
+    window.changeQuestionSlide = function(dir) { clearBlitzInterval(); activeQuestionIndex += dir; activeQuestionAnswered = false; renderQuestionSlide(); }
 
     function renderEmbeddedScoringDashboard() {
         const container = el('embedded-scoring-rows'); container.innerHTML = '';
@@ -2103,9 +2312,9 @@
         });
     }
 
-    function adjustScore(idx, amt) { teams[idx].score = Math.max(0, teams[idx].score + amt); el(`embed-s-${idx}`).textContent = teams[idx].score; }
+    window.adjustScore = function(idx, amt) { teams[idx].score = Math.max(0, teams[idx].score + amt); el(`embed-s-${idx}`).textContent = teams[idx].score; }
 
-    function finalizeCategorySession() {
+    window.finalizeCategorySession = function() {
         clearBlitzInterval();
         let diffs = teams.map((t, i) => t.score - categoryStartScores[i]);
         let maxDiff = Math.max(...diffs);
@@ -2119,7 +2328,7 @@
     function backToCategoriesFromQuestions() {
         clearBlitzInterval();
         activeCategory = "";
-        document.body.classList.remove('blitz-override-active');
+        document.body.classList.remove('blitz-override-active', 'silent-override-active');
         hide('questions-view');
         switchTab('board');
     }
